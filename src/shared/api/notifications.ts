@@ -49,13 +49,11 @@ export function notificationTarget(note: ApiNotification, role: Role): string {
       : `/tutor/bids?tab=${tab}#post-${note.post_id}`
   }
 
-  // A rating is about an arrangement, so it opens that arrangement. Before it
-  // had a kind it fell through to the bid sheet for the post — a post the
-  // tutor was already hired on, offering an "Update bid" form.
+  // A rating opens the tutor's reviews page, scrolled to the review it is
+  // about. Before it had a kind it fell through to the bid sheet for the post
+  // — a post the tutor was already hired on, offering an "Update bid" form.
   if (note.kind === 'review' && role === 'tutor') {
-    return note.post_id == null
-      ? '/tutor/bids?tab=accepted'
-      : `/tutor/bids?tab=accepted#post-${note.post_id}`
+    return note.post_id == null ? '/tutor/reviews' : `/tutor/reviews#post-${note.post_id}`
   }
 
   // A new bid is the guardian's news, and it belongs on that post's bid list.

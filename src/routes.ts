@@ -18,6 +18,7 @@ export const load = {
   myBids: () => import('@/tutor/pages/MyBids/MyBids'),
   tutorProfile: () => import('@/tutor/pages/Profile/TutorProfile'),
   teachingProfile: () => import('@/tutor/pages/TeachingProfile/TeachingProfile'),
+  tutorReviews: () => import('@/tutor/pages/Reviews/Reviews'),
 
   guardianLayout: () => import('@/guardian/layout/GuardianLayout'),
   myTuitions: () => import('@/guardian/pages/MyTuitions/MyTuitions'),
@@ -28,7 +29,7 @@ export const load = {
 }
 
 const ROLE_PAGES = {
-  tutor: [load.findTuitions, load.myBids, load.messages, load.tutorProfile, load.bidPreview, load.teachingProfile],
+  tutor: [load.findTuitions, load.myBids, load.messages, load.tutorProfile, load.bidPreview, load.teachingProfile, load.tutorReviews],
   guardian: [load.myTuitions, load.postTuition, load.messages, load.guardianProfile, load.tuitionBids, load.guardianSettings],
 }
 
@@ -73,6 +74,7 @@ export function preloadPath(pathname: string): void {
     [/^\/tutor\/messages/, [load.tutorLayout, load.messages]],
     [/^\/tutor\/profile/, [load.tutorLayout, load.tutorProfile]],
     [/^\/tutor\/setup/, [load.tutorLayout, load.teachingProfile]],
+    [/^\/tutor\/reviews/, [load.tutorLayout, load.tutorReviews]],
     [/^\/guardian\/(tuitions)?\/?$/, [load.guardianLayout, load.myTuitions]],
     [/^\/guardian\/bids\//, [load.guardianLayout, load.tuitionBids]],
     [/^\/guardian\/post/, [load.guardianLayout, load.postTuition]],

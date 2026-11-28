@@ -120,7 +120,8 @@ export interface ProfileView {
   roleLabel: string
   meta: string
   memberSince: string
-  stats: { value: string; label: string }[]
+  /** `to` makes the tile a link, for a number with a page behind it. */
+  stats: { value: string; label: string; to?: string }[]
   /** Drives the progress bar and the nudge under it. */
   completeness: { percent: number; note: string }
   /** Optional chip rows — what a tutor teaches, where and when. */

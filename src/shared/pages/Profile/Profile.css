@@ -157,6 +157,19 @@
   background: var(--surface);
 }
 
+.prof__stat--link {
+  text-decoration: none;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.prof__stat--link:hover {
+  background: var(--surface-sunk);
+}
+
+.prof__stat--link .prof__statLabel span {
+  color: var(--ink-400);
+}
+
 .prof__statValue {
   font-family: var(--font-display);
   font-size: var(--t-xl);

@@ -91,8 +91,12 @@ export default function TutorProfile() {
         { label: 'Free on', items: dayLabels(p.free_days) },
       ].filter((group) => group.items.length > 0),
       stats: [
-        { value: String(p.review_count), label: 'Reviews' },
-        { value: p.rating != null ? p.rating.toFixed(1) : '—', label: 'Average rating' },
+        { value: String(p.review_count), label: 'Reviews', to: '/tutor/reviews' },
+        {
+          value: p.rating != null ? p.rating.toFixed(1) : '—',
+          label: 'Average rating',
+          to: '/tutor/reviews',
+        },
         {
           value: p.experience_years != null ? `${p.experience_years} yrs` : '—',
           label: 'Teaching',

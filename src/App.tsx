@@ -25,6 +25,7 @@ const BidSheet = lazy(() => load.bidPreview().then((m) => ({ default: m.BidSheet
 const MyBids = lazy(load.myBids)
 const TutorProfile = lazy(load.tutorProfile)
 const TeachingProfile = lazy(load.teachingProfile)
+const TutorReviews = lazy(load.tutorReviews)
 
 const GuardianLayout = lazy(load.guardianLayout)
 const MyTuitions = lazy(load.myTuitions)
@@ -79,6 +80,7 @@ export default function App() {
           <Route path="messages/:threadId" element={<Messages />} />
           <Route path="profile" element={<TutorProfile />} />
           <Route path="setup" element={<TeachingProfile />} />
+          <Route path="reviews" element={<TutorReviews />} />
         </Route>
 
         {/* guardian */}

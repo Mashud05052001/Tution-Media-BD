@@ -93,12 +93,21 @@ export default function Profile({ profile, loading, error, backTo, backLabel, ed
       </div>
 
       <div className="prof__stats">
-        {profile.stats.map((stat) => (
-          <div key={stat.label} className="prof__stat">
-            <p className="prof__statValue">{stat.value}</p>
-            <p className="prof__statLabel">{stat.label}</p>
-          </div>
-        ))}
+        {profile.stats.map((stat) =>
+          stat.to ? (
+            <Link key={stat.label} className="prof__stat prof__stat--link" to={stat.to}>
+              <p className="prof__statValue">{stat.value}</p>
+              <p className="prof__statLabel">
+                {stat.label} <span aria-hidden="true">→</span>
+              </p>
+            </Link>
+          ) : (
+            <div key={stat.label} className="prof__stat">
+              <p className="prof__statValue">{stat.value}</p>
+              <p className="prof__statLabel">{stat.label}</p>
+            </div>
+          ),
+        )}
       </div>
 
       <div className="prof__grid stagger">

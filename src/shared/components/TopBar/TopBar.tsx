@@ -8,6 +8,7 @@ import {
   Bell,
   ChevronDown,
   GraduationCap,
+  Star,
   LogOut,
   MessageCircle,
   Sliders,
@@ -192,10 +193,16 @@ export default function TopBar({ role, roleLabel, links, profilePath }: Props) {
                 My profile
               </Link>
               {role === 'tutor' ? (
-                <Link className="tbar__menuItem" to="/tutor/setup">
-                  <GraduationCap className="tbar__menuIcon" />
-                  Teaching profile
-                </Link>
+                <>
+                  <Link className="tbar__menuItem" to="/tutor/setup">
+                    <GraduationCap className="tbar__menuIcon" />
+                    Teaching profile
+                  </Link>
+                  <Link className="tbar__menuItem" to="/tutor/reviews">
+                    <Star className="tbar__menuIcon" />
+                    My reviews
+                  </Link>
+                </>
               ) : (
                 <Link className="tbar__menuItem" to="/guardian/settings">
                   <Sliders className="tbar__menuIcon" />
