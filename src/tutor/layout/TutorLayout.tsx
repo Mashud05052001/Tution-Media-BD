@@ -1,5 +1,5 @@
 import { Suspense, useEffect } from 'react'
-import { Navigate, Outlet } from 'react-router-dom'
+import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import TopBar from '@/shared/components/TopBar/TopBar'
 import BottomNav from '@/shared/components/BottomNav/BottomNav'
 import { NotificationsProvider } from '@/shared/chrome/NotificationsProvider'
@@ -15,6 +15,7 @@ const LINKS = [
 
 export default function TutorLayout() {
   const { user, loading } = useAuth()
+  const location = useLocation()
 
   // Tints every card on this side of the app — see --card-tint in index.css.
   // Cleared on the way out so the landing and login pages, which belong to
@@ -33,7 +34,12 @@ export default function TutorLayout() {
   useEffect(() => (signedIn ? preloadRole('tutor') : undefined), [signedIn])
 
   if (loading) return <div className="route-fallback" aria-hidden="true" />
-  if (!user) return <Navigate to="/login" replace />
+  // Signed out: remember where they were going — a shared post, a bookmark —
+  // so signing in lands there instead of on the home tab.
+  if (!user) {
+    const next = encodeURIComponent(location.pathname + location.search + location.hash)
+    return <Navigate to={`/login?next=${next}`} replace />
+  }
   if (user.role !== 'tutor') return <Navigate to="/guardian/tuitions" replace />
 
   return (

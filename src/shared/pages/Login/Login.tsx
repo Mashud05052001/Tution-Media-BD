@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Landing from '@/shared/pages/Landing/Landing'
 import { useAuth } from '@/shared/auth/AuthProvider'
 import GoogleButton from '@/shared/auth/GoogleButton'
@@ -31,6 +31,16 @@ const FIRST_STOP: Record<ApiRole, string> = {
   guardian: '/guardian/post',
 }
 
+/**
+ * The page a signed-out visitor was sent here from, if it is one of ours.
+ * Only same-site paths are honoured, so `?next=` cannot bounce anyone to
+ * another origin after they sign in.
+ */
+function safeNext(raw: string | null): string | null {
+  if (!raw || !raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/\\')) return null
+  return raw
+}
+
 /** Three true things about the product, for the brand panel. */
 const POINTS = [
   'Guardians post once and tutors bid',
@@ -53,10 +63,13 @@ const POINTS = [
 export default function Login() {
   const { google } = useAuth()
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const next = safeNext(params.get('next'))
 
   // Guardians are the larger side of the marketplace and the less restricted,
-  // so nobody is nudged toward the role that carries a requirement.
-  const [role, setRole] = useState<ApiRole>('guardian')
+  // so nobody is nudged toward the role that carries a requirement — unless
+  // they arrived from a tutor's link, such as a shared tuition post.
+  const [role, setRole] = useState<ApiRole>(next?.startsWith('/tutor/') ? 'tutor' : 'guardian')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -84,7 +97,11 @@ export default function Login() {
     setBusy(true)
     try {
       const token = await google(credential, role)
-      const destination = token.is_new ? FIRST_STOP[token.role] : HOME[token.role]
+      // Back to where they were headed, when it belongs to their role. A
+      // brand-new account still goes to set-up first unless it came for a
+      // particular post — that post is why they signed up.
+      const returning = next?.startsWith(`/${token.role}/`) ? next : null
+      const destination = returning ?? (token.is_new ? FIRST_STOP[token.role] : HOME[token.role])
       navigate(destination, { replace: true })
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Could not reach the server')

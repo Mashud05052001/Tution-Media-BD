@@ -11,6 +11,9 @@ export const load = {
   login: () => import('@/shared/pages/Login/Login'),
   notFound: () => import('@/shared/pages/NotFound/NotFound'),
   messages: () => import('@/shared/pages/Messages/Messages'),
+  support: () => import('@/shared/pages/Info/Support'),
+  faq: () => import('@/shared/pages/Info/Faq'),
+  legal: () => import('@/shared/pages/Info/Legal'),
 
   tutorLayout: () => import('@/tutor/layout/TutorLayout'),
   findTuitions: () => import('@/tutor/pages/FindTuitions/FindTuitions'),
@@ -82,6 +85,9 @@ export function preloadPath(pathname: string): void {
     [/^\/guardian\/profile/, [load.guardianLayout, load.guardianProfile]],
     [/^\/guardian\/settings/, [load.guardianLayout, load.guardianSettings]],
     [/^\/(login|signup)/, [load.login]],
+    [/^\/support/, [load.support]],
+    [/^\/faq/, [load.faq]],
+    [/^\/(terms|privacy)/, [load.legal]],
     [/^\/$/, [load.landing]],
   ]
   const match = pick.find(([re]) => re.test(pathname))

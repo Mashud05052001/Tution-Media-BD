@@ -1,0 +1,116 @@
+.share {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink-400);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-press), border-color var(--dur-fast) var(--ease-press),
+    transform var(--dur-fast) var(--ease-press);
+}
+
+.share:hover,
+.share[aria-expanded='true'] {
+  border-color: var(--line-strong);
+  color: var(--ink-900);
+}
+
+.share:active {
+  transform: scale(0.94);
+}
+
+.share svg {
+  width: 16px;
+  height: 16px;
+}
+
+.share--labelled {
+  display: inline-flex;
+  gap: var(--s2);
+  width: auto;
+  padding: 0 var(--s3);
+  font: inherit;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .share {
+    width: 40px;
+    height: 40px;
+  }
+
+  .share--labelled {
+    width: auto;
+  }
+}
+
+/* ---------- menu ---------- */
+
+.share__menu {
+  position: fixed;
+  z-index: 1000;
+  width: 220px;
+  padding: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  animation: fade-in var(--dur) var(--ease-out) backwards;
+}
+
+.share__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  padding: var(--s2) var(--s3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  font: inherit;
+  font-size: var(--t-base);
+  font-weight: 500;
+  color: var(--ink-900);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.share__item:hover,
+.share__item:focus-visible {
+  background: var(--surface-sunk);
+  outline: none;
+}
+
+.share__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-sunk);
+  color: var(--ink-700);
+}
+
+.share__icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.share__icon--wa {
+  background: #e7f8ee;
+  color: #128c4b;
+}
+
+.share__icon--fb {
+  background: var(--blue-50);
+  color: var(--blue-600);
+}

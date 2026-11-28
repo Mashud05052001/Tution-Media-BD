@@ -10,6 +10,8 @@ import {
   Star,
   User,
 } from '@/shared/components/Icon/Icon'
+import ShareButton from '@/shared/components/ShareButton/ShareButton'
+import { tuitionShareText, tuitionShareUrl } from '@/shared/components/ShareButton/shareText'
 import type { ApiTuition } from '@/shared/api/types'
 import type { Bid, Tuition } from '@/shared/types'
 import './TuitionCard.css'
@@ -188,6 +190,18 @@ export default function TuitionCard({ tuition, raw, onSavedChange }: Props) {
         </div>
 
         <div className="tcard__actions">
+        <ShareButton
+          url={tuitionShareUrl(tuition.id)}
+          title={`${title} tuition in ${tuition.area}`}
+          text={tuitionShareText({
+            classes: tuition.students.map((s) => s.classLabel),
+            subjects,
+            area: tuition.area,
+            days: tuition.days.length,
+            money: tuition.salary,
+            code: tuition.code,
+          })}
+        />
         <button
           type="button"
           className={`tcard__save${tuition.saved ? ' is-on' : ''}`}

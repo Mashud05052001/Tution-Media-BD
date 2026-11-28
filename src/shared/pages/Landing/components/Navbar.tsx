@@ -5,10 +5,10 @@ export default function Navbar() {
   return (
     <header className="nav">
       <div className="container nav__inner">
-        <a className="nav__brand" href="#top">
+        <Link className="nav__brand" to="/#top">
           <span className="nav__mark" aria-hidden="true" />
           <span className="nav__name">TuitionBD</span>
-        </a>
+        </Link>
 
         <nav className="nav__actions">
           <Link className="nav__link" to="/login">

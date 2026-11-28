@@ -390,3 +390,8 @@
     height: 56px;
   }
 }
+
+.bmodal__share {
+  margin-left: auto;
+  margin-right: calc(var(--s2) - var(--s4));
+}

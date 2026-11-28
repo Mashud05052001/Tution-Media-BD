@@ -7,6 +7,8 @@ import { api, ApiError } from '@/shared/api/client'
 import { taka } from '@/shared/api/adapt'
 import { formatTaka } from '@/shared/components/form/money'
 import { useToast } from '@/shared/chrome/useToast'
+import ShareButton from '@/shared/components/ShareButton/ShareButton'
+import { tuitionShareText, tuitionShareUrl } from '@/shared/components/ShareButton/shareText'
 import type { ApiTuition } from '@/shared/api/types'
 import type { Tuition } from '@/shared/types'
 import './BidModal.css'
@@ -196,6 +198,20 @@ export default function BidModal({ tuition, raw }: Props) {
               {tuition.area} · {tuition.code} · posted {tuition.postedLabel}
             </p>
           </div>
+
+          <ShareButton
+            className="bmodal__share"
+            url={tuitionShareUrl(raw.id)}
+            title={`${classSummary(tuition.students)} tuition in ${tuition.area}`}
+            text={tuitionShareText({
+              classes: tuition.students.map((s) => s.classLabel),
+              subjects: [...new Set(tuition.students.flatMap((s) => s.subjects))],
+              area: tuition.area,
+              days: tuition.days.length,
+              money: tuition.salary,
+              code: tuition.code,
+            })}
+          />
 
           <Link className="bmodal__close" to="/tutor/tuitions" aria-label="Close" onClick={close}>
             <svg viewBox="0 0 24 24" aria-hidden="true">

@@ -13,6 +13,10 @@ import ScrollManager from '@/shared/chrome/ScrollManager'
 const Landing = lazy(load.landing)
 const Login = lazy(load.login)
 const NotFound = lazy(load.notFound)
+const Support = lazy(load.support)
+const Faq = lazy(load.faq)
+const Terms = lazy(() => load.legal().then((m) => ({ default: m.Terms })))
+const Privacy = lazy(() => load.legal().then((m) => ({ default: m.Privacy })))
 
 /** One screen for both roles. */
 const Messages = lazy(load.messages)
@@ -65,6 +69,10 @@ export default function App() {
         {/* One card does both now that Google is the only way in, so an old
             /signup link lands on the same place rather than a dead route. */}
         <Route path="/signup" element={<Login />} />
+        <Route path="/support" element={<Support />} />
+        <Route path="/faq" element={<Faq />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/privacy" element={<Privacy />} />
 
         {/* tutor — every child renders inside TutorLayout's top bar */}
         <Route path="/tutor" element={<TutorLayout />}>

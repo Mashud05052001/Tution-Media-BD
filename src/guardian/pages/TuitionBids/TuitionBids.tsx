@@ -10,6 +10,8 @@ import { useRefreshOnNotification } from '@/shared/chrome/NotificationsProvider'
 import { useToast } from '@/shared/chrome/useToast'
 import { adaptTuition, adaptTutorBid, taka } from '@/shared/api/adapt'
 import { subjectSummary } from '@/shared/data/tuitions'
+import ShareButton from '@/shared/components/ShareButton/ShareButton'
+import { tuitionShareText, tuitionShareUrl } from '@/shared/components/ShareButton/shareText'
 import type { ApiBidStatus, ApiBidWithTutor, ApiThread, ApiTuition } from '@/shared/api/types'
 import './TuitionBids.css'
 
@@ -208,9 +210,29 @@ export default function TuitionBids() {
             <span className="gbids__statusDot" aria-hidden="true" />
             {filled ? 'Tutor hired' : all.length > 0 ? 'Reviewing bids' : 'Open for bids'}
           </span>
-          <span className="gbids__code">
-            {view.code} · posted {view.postedLabel}
-          </span>
+          <div className="gbids__heroAside">
+            <span className="gbids__code">
+              {view.code} · posted {view.postedLabel}
+            </span>
+            {/* More tutors see it, more bids arrive — worth offering while
+                the post is still open, pointless once someone is hired. */}
+            {!filled && (
+              <ShareButton
+                labelled
+                className="gbids__share"
+                url={tuitionShareUrl(view.id)}
+                title={`${view.students.map((s) => s.classLabel).join(' + ')} tuition in ${view.area}`}
+                text={tuitionShareText({
+                  classes: view.students.map((s) => s.classLabel),
+                  subjects: [...new Set(view.students.flatMap((s) => s.subjects))],
+                  area: view.area,
+                  days: view.days.length,
+                  money: taka(budget),
+                  code: view.code,
+                })}
+              />
+            )}
+          </div>
         </div>
 
         <h1 className="gbids__title">
