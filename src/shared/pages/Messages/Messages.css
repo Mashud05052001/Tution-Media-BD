@@ -1,0 +1,1263 @@
+/**
+ * Chat.
+ *
+ * Both roles use this page, so its colours come from the role: blue on the
+ * tutor's side, amber and navy on the guardian's — the same split the rest
+ * of the app makes. Everything below reads these, never a raw colour.
+ */
+.msgs {
+  --chat-accent: var(--blue-600);
+  --chat-accent-hover: var(--blue-700);
+  --chat-on-accent: #fff;
+  --chat-soft: var(--blue-50);
+  --chat-soft-ink: var(--blue-700);
+  --mine-1: var(--blue-600);
+  --mine-2: #1e40af;
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: var(--s4);
+  width: 100%;
+  max-width: var(--page-w);
+  height: calc(100dvh - var(--topbar-h) - var(--bottom-nav));
+  margin: 0 auto;
+  padding: var(--s4) var(--gutter) var(--s5);
+}
+
+:root[data-role='guardian'] .msgs {
+  --chat-accent: var(--amber-500);
+  --chat-accent-hover: var(--amber-400);
+  --chat-on-accent: var(--navy-900);
+  --chat-soft: var(--amber-50);
+  --chat-soft-ink: var(--warn-700);
+  --mine-1: var(--navy-800);
+  --mine-2: var(--navy-700);
+}
+
+/* ---------- avatars ---------- */
+
+/* Coloured per person (see avatarTone), so two people in the list are told
+   apart at a glance; a green tick on the corner marks a hire. */
+.chatav {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--a1, var(--navy-800)), var(--a2, var(--navy-700)));
+  color: #fff;
+  font-size: var(--t-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.chatav--sm {
+  width: 28px;
+  height: 28px;
+  font-size: 10.5px;
+}
+
+.chatav__hired {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--ok-500);
+  box-shadow: 0 0 0 2px var(--surface);
+  color: #fff;
+}
+
+.chatav__hired svg {
+  width: 10px;
+  height: 10px;
+  stroke-width: 3.2;
+}
+
+/* ---------- the list ---------- */
+
+.msgs__list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.msgs__listHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s5) var(--s4) var(--s3);
+  border-bottom: 1px solid var(--line);
+}
+
+.msgs__titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.msgs__title {
+  font-size: var(--t-xl);
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.msgs__unreadPill {
+  height: 24px;
+  padding: 0 var(--s3);
+  border-radius: var(--r-full);
+  background: var(--chat-soft);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--chat-soft-ink);
+  animation: chat-pop var(--dur-slow) var(--spring) backwards;
+}
+
+.msgs__search {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 40px;
+  padding: 0 var(--s2) 0 var(--s3);
+  border: 1px solid transparent;
+  border-radius: var(--r-full);
+  background: var(--surface-sunk);
+  transition: border-color var(--dur-fast) var(--ease-press), background-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.msgs__search:focus-within {
+  border-color: var(--blue-500);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.msgs__search > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ink-400);
+  flex-shrink: 0;
+}
+
+.msgs__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  color: var(--ink-900);
+}
+
+.msgs__search input::placeholder {
+  color: var(--ink-400);
+}
+
+.msgs__search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.msgs__searchClear {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--ink-500);
+  animation: fade-in var(--dur) var(--ease-out) backwards;
+}
+
+.msgs__searchClear svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* All / Unread / Hired — a segmented control, as on the guardian's bids. */
+.msgs__filters {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-sunk);
+}
+
+.msgs__filter {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-500);
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.msgs__filter:hover {
+  color: var(--ink-900);
+}
+
+.msgs__filter.is-on {
+  background: var(--surface);
+  color: var(--ink-900);
+  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.08), 0 2px 6px -2px rgba(11, 18, 32, 0.1);
+}
+
+.msgs__filterCount {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  color: var(--ink-400);
+  font-variant-numeric: tabular-nums;
+}
+
+.msgs__threads {
+  flex: 1;
+  margin: 0;
+  padding: var(--s2);
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.msgs__thread {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3);
+  border-radius: var(--r-lg);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease-out), transform var(--dur-fast) var(--ease-press);
+}
+
+/* The open thread is marked by a bar on its leading edge that grows in,
+   so moving between threads reads as the marker moving. */
+.msgs__thread::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  width: 3px;
+  border-radius: var(--r-full);
+  background: var(--chat-accent);
+  transform: scaleY(0);
+  transition: transform var(--dur-slow) var(--spring);
+}
+
+@media (hover: hover) {
+  .msgs__thread:hover {
+    background: var(--surface-sunk);
+  }
+}
+
+.msgs__thread:active {
+  transform: scale(0.985);
+}
+
+.msgs__thread.is-active {
+  background: var(--chat-soft);
+}
+
+.msgs__thread.is-active::before {
+  transform: scaleY(1);
+}
+
+.msgs__threadText {
+  flex: 1;
+  min-width: 0;
+}
+
+.msgs__threadTop,
+.msgs__threadBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.msgs__threadName {
+  overflow: hidden;
+  font-size: var(--t-base);
+  font-weight: 700;
+  color: var(--ink-900);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.msgs__threadTime {
+  flex-shrink: 0;
+  font-size: var(--t-micro);
+  color: var(--ink-400);
+}
+
+.msgs__thread.is-unread .msgs__threadTime {
+  font-weight: 700;
+  color: var(--chat-soft-ink);
+}
+
+.msgs__threadPost {
+  display: block;
+  overflow: hidden;
+  font-size: var(--t-micro);
+  font-weight: 600;
+  color: var(--ink-400);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.msgs__threadLast {
+  display: block;
+  min-width: 0;
+  margin-top: 1px;
+  overflow: hidden;
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.msgs__thread.is-unread .msgs__threadLast {
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.msgs__count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-full);
+  background: var(--chat-accent);
+  color: var(--chat-on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  flex-shrink: 0;
+  animation: chat-pop var(--dur-slow) var(--spring) backwards;
+}
+
+@keyframes chat-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* ---------- list: loading and empty ---------- */
+
+.msgs__skelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3);
+}
+
+.msgs__skelAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.msgs__skelLines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.msgs__skelLine {
+  width: 70%;
+  height: 12px;
+}
+
+.msgs__skelLine--short {
+  width: 45%;
+  height: 10px;
+}
+
+.msgs__listEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s10) var(--s6);
+  text-align: center;
+}
+
+.msgs__emptyDisc {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--chat-soft);
+  color: var(--chat-soft-ink);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--chat-soft) 50%, transparent);
+}
+
+.msgs__emptyDisc svg {
+  width: 24px;
+  height: 24px;
+}
+
+.msgs__emptyTitle {
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.msgs__quiet {
+  max-width: 36ch;
+  font-size: var(--t-sm);
+  line-height: var(--lh-base);
+  color: var(--ink-500);
+}
+
+/* ---------- the pane ---------- */
+
+.msgs__pane {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.msgs__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  width: 100%;
+  padding: var(--s10);
+  text-align: center;
+}
+
+/* Three bubbles drifting, drawn in CSS: "a conversation goes here". */
+.msgs__placeholderArt {
+  position: relative;
+  width: 132px;
+  height: 96px;
+  margin-bottom: var(--s4);
+}
+
+.msgs__placeholderBubble {
+  position: absolute;
+  height: 28px;
+  border-radius: 14px;
+  animation: chat-drift 4.5s ease-in-out infinite;
+}
+
+.msgs__placeholderBubble--a {
+  top: 0;
+  left: 0;
+  width: 84px;
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.msgs__placeholderBubble--b {
+  top: 34px;
+  right: 0;
+  width: 70px;
+  border-bottom-right-radius: 4px;
+  background: linear-gradient(140deg, var(--mine-1), var(--mine-2));
+  animation-delay: -1.5s;
+}
+
+.msgs__placeholderBubble--c {
+  top: 68px;
+  left: 10px;
+  width: 54px;
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  animation-delay: -3s;
+}
+
+@keyframes chat-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.msgs__placeholderTitle {
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+/* ---------- a conversation ---------- */
+
+.conv {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  /* Switching threads cross-fades the pane rather than swapping it. */
+  animation: chat-conv-in var(--dur-slow) var(--ease-out) backwards;
+}
+
+@keyframes chat-conv-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.conv__head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* Only a phone needs this — on a wide screen the list is right there. */
+.conv__back {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: calc(var(--s2) * -1);
+  border-radius: 50%;
+  color: var(--ink-700);
+  transition: background-color var(--dur-fast) var(--ease-press), transform var(--dur-fast) var(--ease-press);
+}
+
+.conv__back:active {
+  background: var(--surface-sunk);
+  transform: scale(0.92);
+}
+
+.conv__backIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.conv__who {
+  flex: 1;
+  min-width: 0;
+}
+
+.conv__name {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+  font-size: var(--t-md);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.conv__nameText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conv__hired {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border-radius: var(--r-full);
+  background: var(--ok-50);
+  color: var(--ok-600);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.conv__meta {
+  overflow: hidden;
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conv__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex-shrink: 0;
+}
+
+.conv__tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  height: 38px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-700);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color var(--dur-fast) var(--ease-press), color var(--dur-fast) var(--ease-press),
+    background-color var(--dur-fast) var(--ease-press), transform var(--dur-fast) var(--ease-press);
+}
+
+.conv__tool:hover {
+  border-color: var(--line-strong);
+  color: var(--ink-900);
+}
+
+.conv__tool:active {
+  transform: scale(0.95);
+}
+
+.conv__toolIcon {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- the thread ---------- */
+
+.conv__body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* A faint dot grid behind the bubbles: the pane reads as a surface the
+   conversation sits on, not a blank page. */
+.conv__scroll {
+  flex: 1;
+  min-height: 0;
+  padding: var(--s2) var(--s5) var(--s4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(11, 18, 32, 0.05) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--page);
+  scrollbar-width: thin;
+}
+
+/* Each day's label sticks to the top while its messages pass under it. */
+.conv__day {
+  position: relative;
+}
+
+.conv__dayLabel {
+  position: sticky;
+  top: var(--s2);
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  margin: var(--s3) 0 var(--s1);
+  pointer-events: none;
+}
+
+.conv__dayLabel span {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px -4px rgba(11, 18, 32, 0.15);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  color: var(--ink-500);
+}
+
+.conv__row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s2);
+  margin-top: 3px;
+}
+
+/* A new turn — the other person speaking, or a pause — gets air above it. */
+.conv__row.is-first {
+  margin-top: var(--s3);
+}
+
+.conv__row.is-mine {
+  justify-content: flex-end;
+}
+
+.conv__rowAvatar {
+  width: 28px;
+  flex-shrink: 0;
+}
+
+.conv__bubble {
+  position: relative;
+  max-width: min(72%, 540px);
+  padding: 8px 12px 7px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 1px 1px rgba(11, 18, 32, 0.04);
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+/* Joined corners: inside a turn the bubbles stack with tight inner corners,
+   so the turn reads as one block and the tail sits on its last bubble. */
+.conv__row:not(.is-mine):not(.is-first) .conv__bubble {
+  border-top-left-radius: 6px;
+}
+
+.conv__row:not(.is-mine) .conv__bubble {
+  border-bottom-left-radius: 6px;
+}
+
+.conv__row.is-mine:not(.is-first) .conv__bubble {
+  border-top-right-radius: 6px;
+}
+
+.conv__row.is-mine .conv__bubble {
+  border-color: transparent;
+  border-bottom-right-radius: 6px;
+  background: linear-gradient(140deg, var(--mine-1), var(--mine-2));
+  box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--mine-2) 60%, transparent);
+}
+
+.conv__bubble.is-sending {
+  opacity: 0.72;
+}
+
+.conv__text {
+  font-size: var(--t-base);
+  line-height: 1.45;
+  color: var(--ink-900);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.conv__row.is-mine .conv__text {
+  color: #fff;
+}
+
+.conv__stamp {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-400);
+}
+
+.conv__row.is-mine .conv__stamp {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.conv__tick {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.4;
+}
+
+/* Read: the second tick, and a colour change you notice without looking. */
+.conv__tick.is-read {
+  color: #6ee7b7;
+  animation: chat-pop var(--dur-slow) var(--spring) backwards;
+}
+
+/**
+ * New arrivals.
+ *
+ * Only messages that arrive while the thread is open animate — the history
+ * fades in as one block on open. Each new bubble grows out of its own side,
+ * from the corner its tail is on, with a little overshoot.
+ */
+.conv__row.is-fresh .conv__bubble {
+  transform-origin: bottom left;
+  animation: chat-bubble-in 420ms var(--spring) backwards;
+}
+
+.conv__row.is-fresh.is-mine .conv__bubble {
+  transform-origin: bottom right;
+}
+
+@keyframes chat-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.86);
+  }
+}
+
+.conv__row.is-fresh .chatav {
+  animation: chat-pop var(--dur-slow) var(--spring) backwards;
+}
+
+/* ---------- thread: loading and empty ---------- */
+
+.conv__skel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding-top: var(--s4);
+}
+
+.conv__skelBubble {
+  width: 46%;
+  height: 40px;
+  border-radius: 18px;
+}
+
+.conv__skelBubble--wide {
+  width: 62%;
+  height: 58px;
+}
+
+.conv__skelBubble--mine {
+  align-self: flex-end;
+  width: 38%;
+}
+
+.conv__start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  max-width: 420px;
+  margin: 0 auto;
+  padding: var(--s10) var(--s2) var(--s6);
+  text-align: center;
+}
+
+.conv__start .chatav {
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--s2);
+  font-size: var(--t-lg);
+  box-shadow: 0 0 0 6px var(--surface), 0 10px 24px -10px rgba(11, 18, 32, 0.35);
+}
+
+.conv__startTitle {
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.conv__startBody {
+  font-size: var(--t-sm);
+  line-height: var(--lh-base);
+  color: var(--ink-500);
+}
+
+/* One-tap opening lines; tapping one puts it in the box, not on the wire. */
+.conv__starters {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s2);
+  width: 100%;
+  margin-top: var(--s4);
+}
+
+.conv__starter {
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-700);
+  text-align: left;
+  animation: rise-in var(--dur-slow) var(--ease-out) backwards;
+  transition: border-color var(--dur-fast) var(--ease-press), color var(--dur-fast) var(--ease-press),
+    background-color var(--dur-fast) var(--ease-press), transform var(--dur-fast) var(--ease-press);
+}
+
+.conv__starter:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.conv__starter:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.conv__starter:hover {
+  border-color: var(--chat-accent);
+  background: var(--chat-soft);
+  color: var(--ink-900);
+}
+
+.conv__starter:active {
+  transform: scale(0.98);
+}
+
+/* ---------- back to the latest ---------- */
+
+.conv__jump {
+  position: absolute;
+  right: var(--s5);
+  bottom: var(--s4);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 40px;
+  min-width: 40px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  color: var(--ink-700);
+  animation: chat-jump-in var(--dur-slow) var(--spring) backwards;
+  transition: transform var(--dur-fast) var(--ease-press), background-color var(--dur) var(--ease-out);
+}
+
+.conv__jump svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Something arrived below: the button takes the role colour and says so. */
+.conv__jump.has-new {
+  border-color: transparent;
+  background: var(--chat-accent);
+  color: var(--chat-on-accent);
+}
+
+.conv__jump.has-new svg {
+  animation: chat-nudge 1.4s var(--ease-out) infinite;
+}
+
+.conv__jump:active {
+  transform: scale(0.94);
+}
+
+@keyframes chat-jump-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.8);
+  }
+}
+
+@keyframes chat-nudge {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(3px);
+  }
+}
+
+/* ---------- composer ---------- */
+
+.conv__error {
+  padding: var(--s2) var(--s4);
+  border-top: 1px solid var(--bad-line);
+  background: var(--bad-50);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--bad-600);
+  animation: rise-in var(--dur) var(--ease-out) backwards;
+}
+
+.conv__composer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s2);
+  padding: var(--s3) var(--s4);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.conv__field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.conv__input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  max-height: 132px;
+  padding: 11px var(--s4);
+  border: 1px solid transparent;
+  border-radius: 22px;
+  outline: none;
+  background: var(--surface-sunk);
+  font-family: var(--font-body);
+  /* 16px or iOS zooms the page in when the field takes focus. */
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink-900);
+  resize: none;
+  field-sizing: content;
+  transition: border-color var(--dur-fast) var(--ease-press), background-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out), height var(--dur-fast) var(--ease-out);
+}
+
+.conv__input::placeholder {
+  color: var(--ink-400);
+}
+
+.conv__input:focus {
+  border-color: var(--blue-500);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.conv__counter {
+  position: absolute;
+  right: var(--s4);
+  bottom: -2px;
+  font-size: var(--t-micro);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--warn-700);
+}
+
+/**
+ * The send button wakes up when there is something to send — grey and a
+ * touch smaller while the box is empty, the role colour at full size once
+ * it is not — and the paper plane flies off on each send.
+ */
+.conv__send {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-sunk);
+  color: var(--ink-400);
+  flex-shrink: 0;
+  overflow: hidden;
+  transform: scale(0.9);
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out),
+    transform var(--dur-slow) var(--spring), box-shadow var(--dur) var(--ease-out);
+}
+
+.conv__send.is-ready {
+  background: var(--chat-accent);
+  color: var(--chat-on-accent);
+  transform: scale(1);
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--chat-accent) 80%, transparent);
+}
+
+.conv__send.is-ready:hover:not(:disabled) {
+  background: var(--chat-accent-hover);
+}
+
+.conv__send.is-ready:active:not(:disabled) {
+  transform: scale(0.9);
+  transition-duration: var(--dur-fast);
+}
+
+.conv__send:disabled:not(.is-ready) {
+  cursor: default;
+}
+
+.conv__sendIcon {
+  display: grid;
+  place-items: center;
+}
+
+.conv__sendIcon svg {
+  width: 18px;
+  height: 18px;
+  margin-left: -1px;
+  transform: rotate(0deg);
+}
+
+.conv__sendIcon.is-flying {
+  animation: chat-fly 520ms var(--ease-out);
+}
+
+@keyframes chat-fly {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  40% {
+    transform: translate(18px, -18px);
+    opacity: 0;
+  }
+  41% {
+    transform: translate(-14px, 14px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+/* ---------- one pane at a time on a phone ---------- */
+
+@media (max-width: 860px) {
+  .msgs {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    gap: 0;
+  }
+
+  .msgs__list,
+  .msgs__pane {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Opening a thread swaps the panes rather than squeezing both in. */
+  .msgs.is-open .msgs__list {
+    display: none;
+  }
+
+  .msgs:not(.is-open) .msgs__pane {
+    display: none;
+  }
+
+  /* Pushed in from the right, as a thread opens in any messaging app; the
+     list comes back from the left on the way out. */
+  .msgs.is-open .conv {
+    animation: chat-push var(--dur-slow) var(--ease-out) backwards;
+  }
+
+  .msgs:not(.is-open) .msgs__list {
+    animation: chat-pop-back var(--dur-slow) var(--ease-out) backwards;
+  }
+
+  @keyframes chat-push {
+    from {
+      opacity: 0.4;
+      transform: translateX(40px);
+    }
+  }
+
+  @keyframes chat-pop-back {
+    from {
+      opacity: 0.4;
+      transform: translateX(-24px);
+    }
+  }
+
+  .msgs__listHead {
+    padding: var(--s4) var(--gutter) var(--s3);
+  }
+
+  .msgs__threads {
+    padding: var(--s1) var(--s2);
+  }
+
+  .msgs__filter {
+    height: 36px;
+  }
+
+  .conv__back {
+    display: grid;
+  }
+
+  .conv__head {
+    padding: var(--s2) var(--s3);
+  }
+
+  .conv__tools .conv__toolLabel {
+    display: none;
+  }
+
+  .conv__tool {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .conv__scroll {
+    padding: var(--s2) var(--s3) var(--s3);
+  }
+
+  .conv__bubble {
+    max-width: 82%;
+  }
+
+  .conv__jump {
+    right: var(--s3);
+  }
+
+  .conv__composer {
+    padding: var(--s2) var(--s3);
+  }
+
+  /**
+   * An open conversation takes the whole screen, as in every messaging app.
+   *
+   * It used to sit between the app's top bar and the bottom nav, with its own
+   * header under the first and the composer over the second — four bars, and
+   * once the keyboard was up, room for about three messages. The thread has
+   * its own back arrow, so nothing is lost by hiding the other two.
+   */
+  body:has(.msgs.is-open) {
+    padding-bottom: 0;
+  }
+
+  body:has(.msgs.is-open) .tbar,
+  body:has(.msgs.is-open) .bnav {
+    display: none;
+  }
+
+  .msgs.is-open {
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .msgs.is-open .conv__composer {
+    padding-bottom: calc(var(--s2) + env(safe-area-inset-bottom));
+  }
+}

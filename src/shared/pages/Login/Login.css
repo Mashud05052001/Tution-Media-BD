@@ -1,0 +1,510 @@
+/* ---------- overlay ---------- */
+
+.login {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  /* Clears the phone's system bars; the scrim behind still runs edge to edge. */
+  padding: calc(var(--s4) + env(safe-area-inset-top, 0px)) var(--s4)
+    calc(var(--s4) + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  width: 100%;
+}
+
+.login__scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 15, 51, 0.6);
+  backdrop-filter: blur(6px);
+  animation: fade-in var(--dur) var(--ease-out) backwards;
+}
+
+/**
+ * Two panels: the brand on the left, the way in on the right.
+ *
+ * In the grid's flow, not absolute — absolute took it out of the flow, so on
+ * a landscape phone the card overran the viewport with no way to scroll to
+ * the button at the bottom of it.
+ */
+.login__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  width: min(760px, 100%);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: 0 30px 80px -20px rgba(6, 15, 51, 0.55);
+  overflow: hidden;
+  animation: login-in var(--dur-slow) var(--ease-out) backwards;
+}
+
+@keyframes login-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+/* ---------- brand panel ---------- */
+
+.login__brand {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: var(--s6);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(245, 179, 1, 0.26), transparent 50%),
+    radial-gradient(100% 80% at 0% 100%, rgba(37, 99, 235, 0.35), transparent 60%),
+    linear-gradient(160deg, var(--navy-900), var(--navy-700));
+  color: #fff;
+}
+
+/* The same faint grid as the guardian's home band. */
+.login__brand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(180deg, #000, transparent 90%);
+}
+
+.login__brandTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.login__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-family: var(--font-display);
+  font-size: var(--t-md);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.login__mark {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--amber-500), var(--blue-500));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.login__mark::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.login__pitch {
+  margin-top: auto;
+  padding-top: var(--s10);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.login__pitch span {
+  color: var(--amber-400);
+}
+
+.login__points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin: var(--s6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.login__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  font-size: var(--t-sm);
+  line-height: var(--lh-snug);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.login__pointTick {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--amber-400);
+  flex-shrink: 0;
+}
+
+.login__pointTick svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 3;
+}
+
+/* On the brand panel's corner, translucent, at every width. */
+.login__close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-press);
+}
+
+.login__close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.login__close svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- form panel ---------- */
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s8) var(--s8) var(--s6);
+}
+
+.login__title {
+  font-family: var(--font-display);
+  font-size: var(--t-2xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
+  color: var(--ink-900);
+}
+
+.login__roles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: var(--s5) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.login__legend {
+  margin-bottom: var(--s2);
+  padding: 0;
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+/* Each side in its own colour, the one it wears inside the app: amber for
+   the guardian, blue for the tutor. */
+.login__role {
+  --tone: var(--amber-600);
+  --tone-soft: var(--amber-50);
+  --tone-ring: rgba(245, 179, 1, 0.22);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 64px;
+  padding: var(--s3) var(--s4);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out), transform var(--dur-fast) var(--ease-press);
+}
+
+.login__role--tutor {
+  --tone: var(--blue-600);
+  --tone-soft: var(--blue-50);
+  --tone-ring: rgba(37, 99, 235, 0.16);
+}
+
+.login__role:hover {
+  border-color: var(--line-strong);
+}
+
+.login__role:active {
+  transform: scale(0.985);
+}
+
+.login__roleInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.login__role:has(.login__roleInput:focus-visible) {
+  outline: 3px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+.login__role:has(.login__roleInput:checked) {
+  border-color: var(--tone);
+  background: var(--tone-soft);
+  box-shadow: 0 0 0 4px var(--tone-ring);
+}
+
+.login__roleIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  background: var(--surface-sunk);
+  color: var(--ink-500);
+  flex-shrink: 0;
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+.login__roleIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.login__role:has(.login__roleInput:checked) .login__roleIcon {
+  background: var(--tone);
+  color: #fff;
+}
+
+.login__roleText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.login__roleTitle {
+  font-size: var(--t-md);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.login__roleDoes {
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+}
+
+/* A radio drawn as a ring that fills with a tick when chosen. */
+.login__roleCheck {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  color: transparent;
+  flex-shrink: 0;
+  transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.login__roleCheck svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+}
+
+.login__role:has(.login__roleInput:checked) .login__roleCheck {
+  border-color: var(--tone);
+  background: var(--tone);
+  color: #fff;
+}
+
+/* Explains the .ac.bd rule before someone runs into it. */
+.login__note {
+  margin-top: var(--s3);
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-md);
+  background: var(--blue-50);
+  font-size: var(--t-sm);
+  line-height: var(--lh-snug);
+  color: var(--ink-700);
+  animation: rise-in var(--dur) var(--ease-out) backwards;
+}
+
+.login__note strong {
+  color: var(--blue-700);
+}
+
+/* ---------- the one action on the card ---------- */
+
+.login__action {
+  margin-top: var(--s5);
+}
+
+/* Google draws its own button; the wrapper only gives it room. */
+.login__action .gbtn,
+.login__action .gbtn__failed {
+  margin-top: 0;
+}
+
+.login__busy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  margin-top: var(--s3);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+.login__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line);
+  border-top-color: var(--blue-600);
+  border-radius: 50%;
+  animation: login-spin 0.7s linear infinite;
+}
+
+@keyframes login-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.login__error {
+  margin-top: var(--s3);
+  padding: var(--s3);
+  border: 1px solid var(--bad-line);
+  border-radius: var(--r-md);
+  background: var(--bad-50);
+  font-size: var(--t-sm);
+  /* Explanations run to a few sentences — the institutional-email refusal is
+     the longest — so this reads as prose rather than a shouted one-liner. */
+  font-weight: 500;
+  line-height: var(--lh-base);
+  color: var(--bad-600);
+}
+
+.login__fine {
+  margin-top: auto;
+  padding-top: var(--s5);
+  font-size: var(--t-sm);
+  text-align: center;
+  color: var(--ink-400);
+}
+
+/* ---------- phone: a page of its own ---------- */
+
+/**
+ * Full screen, brand on top and a sheet with the choice and the button
+ * below — the shape of a native app's sign-in rather than a pop-up over a
+ * marketing page the reader cannot use while it is open.
+ */
+@media (max-width: 720px) {
+  .login {
+    display: block;
+    padding: 0;
+    background: var(--navy-900);
+  }
+
+  .login__scrim {
+    display: none;
+  }
+
+  .login__card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    overflow: visible;
+    animation: none;
+  }
+
+  .login__brand {
+    padding: calc(var(--s4) + env(safe-area-inset-top, 0px)) var(--s5) var(--s10);
+  }
+
+  .login__pitch {
+    margin-top: 0;
+    padding-top: var(--s8);
+    font-size: 30px;
+    animation: rise-in var(--dur-slow) var(--ease-out) backwards;
+  }
+
+  .login__points {
+    margin-top: var(--s5);
+    gap: var(--s2);
+    animation: rise-in var(--dur-slow) var(--ease-out) 60ms backwards;
+  }
+
+  /* The sheet rides up over the bottom of the brand panel. Positioned, or
+     the brand panel — itself positioned — paints over its rounded top. */
+  .login__form {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    margin-top: calc(var(--s6) * -1);
+    padding: var(--s6) var(--s5) calc(var(--s6) + env(safe-area-inset-bottom, 0px));
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    background: var(--surface);
+    box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.35);
+    animation: login-sheet var(--dur-slow) var(--ease-out) backwards;
+  }
+
+  /* A grab-handle line, which is what says "sheet" at a glance. */
+  .login__form::before {
+    content: '';
+    align-self: center;
+    width: 40px;
+    height: 4px;
+    margin: calc(var(--s3) * -1) 0 var(--s5);
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+
+  .login__title {
+    font-size: var(--t-xl);
+  }
+
+  .login__roles {
+    margin-top: var(--s4);
+  }
+
+  @keyframes login-sheet {
+    from {
+      transform: translateY(40px);
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login__spinner {
+    animation-duration: 2.4s;
+  }
+}

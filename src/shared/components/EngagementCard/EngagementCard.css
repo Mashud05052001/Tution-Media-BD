@@ -1,0 +1,282 @@
+/* A settled arrangement. Lives here rather than on a page because the tutor's
+   Accepted tab and the guardian's Updates both render it. */
+
+.eng {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s5);
+  border: 1px solid var(--ok-line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--ok-50), var(--surface) 88px);
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: calc(var(--topbar-h) + var(--s5));
+}
+
+/* Arrived from a notification — say so for a moment rather than silently
+   scrolling to a card that looks like every other card. */
+.eng.is-highlighted {
+  border-color: var(--ok-500);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+
+.eng__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.eng__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  height: 22px;
+  padding: 0 var(--s2);
+  border-radius: var(--r-full);
+  background: var(--ok-500);
+  color: #fff;
+  font-size: var(--t-micro);
+  font-weight: 700;
+}
+
+.eng__badgeIcon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+}
+
+.eng__when {
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+  white-space: nowrap;
+}
+
+.eng__title {
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.eng__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eng__facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  font-size: var(--t-sm);
+  line-height: var(--lh-snug);
+  color: var(--ink-500);
+}
+
+.eng__factIcon {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  color: var(--ink-400);
+  flex-shrink: 0;
+}
+
+/* Detail on the left, the deal on the right — the same split the board card
+   uses, so a card reads the same way whichever side of the app it is on. */
+.eng__body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+
+.eng__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.eng__deal {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.eng__vsBudget {
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+}
+
+.eng__amount {
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink-900);
+  font-variant-numeric: tabular-nums;
+}
+
+.eng__amountNote {
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+}
+
+.eng__party {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.eng__avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--navy-800);
+  color: #fff;
+  font-size: var(--t-sm);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.eng__partyText {
+  min-width: 0;
+}
+
+.eng__partyName {
+  font-size: var(--t-base);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.eng__partyMeta {
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eng__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.eng__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  flex: 1 1 auto;
+  height: 38px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-700);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.eng__action:hover {
+  border-color: var(--line-strong);
+  color: var(--ink-900);
+}
+
+.eng__action--primary {
+  border-color: transparent;
+  background: var(--ink-900);
+  color: #fff;
+}
+
+.eng__action--primary:hover {
+  background: var(--navy-800);
+  color: #fff;
+}
+
+.eng__action.is-disabled {
+  color: var(--ink-400);
+  cursor: default;
+}
+
+.eng__actionIcon {
+  width: 15px;
+  height: 15px;
+}
+
+.eng__unread {
+  min-width: 18px;
+  padding: 0 var(--s1);
+  border-radius: var(--r-full);
+  background: var(--bad-500);
+  color: #fff;
+  font-size: var(--t-micro);
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .eng {
+    padding: var(--s4);
+  }
+
+  .eng__action {
+    flex: 1 1 100%;
+  }
+}
+
+/* The tutor's read-only view of the rating they were given. */
+.eng__rated {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  padding-top: var(--s3);
+  margin-top: var(--s3);
+  border-top: 1px dashed var(--line);
+  font-size: var(--t-sm);
+  color: var(--ink-700);
+}
+
+.eng__ratedStars {
+  display: flex;
+  gap: 1px;
+  color: var(--amber-500);
+}
+
+.eng__ratedStars svg {
+  width: 15px;
+  height: 15px;
+}
+
+.eng__ratedNote {
+  flex: 1 1 100%;
+  margin: 0;
+  line-height: 1.5;
+  color: var(--ink-900);
+}
+
+/* Narrow enough that the two columns would squeeze each other: the deal drops
+   under the detail and reads left-aligned like everything above it. */
+@media (max-width: 420px) {
+  .eng__body {
+    flex-direction: column;
+    gap: var(--s3);
+  }
+
+  .eng__deal {
+    text-align: left;
+  }
+}

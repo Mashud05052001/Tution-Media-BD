@@ -1,0 +1,67 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--s12) var(--s6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(60% 80% at 50% 0%, var(--surface-sunk), transparent 70%),
+    var(--surface);
+  text-align: center;
+}
+
+/* A glyph on a soft disc with a ring around it — enough to say "nothing
+   here yet" at a glance, without an illustration to download. */
+.empty__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--s4);
+  border-radius: 50%;
+  background: var(--surface-sunk);
+  color: var(--ink-400);
+  box-shadow: 0 0 0 8px rgba(11, 18, 32, 0.025);
+}
+
+.empty__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+:root[data-role='guardian'] .empty__icon {
+  background: var(--amber-50);
+  color: var(--amber-600);
+  box-shadow: 0 0 0 8px rgba(245, 179, 1, 0.07);
+}
+
+:root[data-role='tutor'] .empty__icon {
+  background: var(--blue-50);
+  color: var(--blue-600);
+  box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.05);
+}
+
+.empty__title {
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.empty__body {
+  max-width: 44ch;
+  margin-top: var(--s2);
+  font-size: var(--t-base);
+  line-height: var(--lh-base);
+  color: var(--ink-500);
+}
+
+.empty__action {
+  margin-top: var(--s5);
+}
+
+@media (max-width: 640px) {
+  .empty {
+    padding: var(--s10) var(--s5);
+  }
+}

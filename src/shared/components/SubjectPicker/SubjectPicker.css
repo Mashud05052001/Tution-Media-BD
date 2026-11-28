@@ -1,0 +1,222 @@
+.spicker {
+  position: relative;
+}
+
+/* ---------- the field (chips live inside it) ---------- */
+
+.spicker__field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 40px;
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  cursor: text;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.spicker__field:focus-within {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.spicker__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 3px var(--s1) 3px var(--s3);
+  border-radius: var(--r-full);
+  background: var(--ink-900);
+  color: #fff;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  animation: spicker-pop var(--dur) var(--ease-out) backwards;
+}
+
+@keyframes spicker-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+.spicker__tagX {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 14px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+
+.spicker__tagX:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.spicker__tagX:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+.spicker__input {
+  flex: 1;
+  min-width: 140px;
+  padding: 5px 4px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--ink-900);
+}
+
+.spicker__input::placeholder {
+  color: var(--ink-400);
+}
+
+/* ---------- suggestions ---------- */
+
+.spicker__list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 232px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: 0 4px 6px rgba(15, 23, 42, 0.03), 0 12px 28px rgba(15, 23, 42, 0.12);
+  list-style: none;
+}
+
+.spicker__option {
+  padding: 9px 11px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  color: var(--ink-700);
+  cursor: pointer;
+}
+
+.spicker__option.is-active {
+  background: var(--page);
+  color: var(--ink-900);
+}
+
+.spicker__mark {
+  background: transparent;
+  color: var(--ink-900);
+  font-weight: 700;
+}
+
+.spicker__option--new {
+  margin-top: 2px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--r-sm) var(--r-sm);
+  color: var(--ink-500);
+  font-size: var(--t-base);
+}
+
+.spicker__option--new strong {
+  color: var(--ink-900);
+}
+
+.spicker__option--new:hover {
+  background: var(--page);
+}
+
+/* ---------- helper line ---------- */
+
+.spicker__help {
+  margin-top: 6px;
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+}
+
+/* One-tap subjects under the field. Dashed, because they are offers rather
+   than choices already made — the solid chips above are those. */
+.spicker__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--s2);
+}
+
+.spicker__quickChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 var(--s3);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-full);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  color: var(--ink-500);
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--dur-fast) var(--ease-press), color var(--dur-fast) var(--ease-press),
+    background-color var(--dur-fast) var(--ease-press), transform var(--dur-fast) var(--ease-press);
+}
+
+.spicker__quickChip span {
+  font-weight: 700;
+  color: var(--ink-400);
+}
+
+.spicker__quickChip:hover {
+  border-style: solid;
+  border-color: var(--ink-400);
+  background: var(--surface);
+  color: var(--ink-900);
+}
+
+.spicker__quickChip:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 520px) {
+  .spicker__input {
+    min-width: 120px;
+  }
+
+  .spicker__help {
+    font-size: var(--t-sm);
+  }
+}
+
+/* On a touch screen: a 16px cross inside a chip was a target only a stylus
+   could hit reliably, and removing the wrong subject meant retyping it. The
+   cross grows into a full tap area (the chip's own right padding gives way to
+   it), and the quick-add chips reach the same height as the form's other
+   choices. */
+@media (pointer: coarse), (max-width: 640px) {
+  .spicker__tag {
+    padding-right: 0;
+  }
+
+  .spicker__tagX {
+    width: 32px;
+    height: 30px;
+    margin: -3px 0;
+  }
+
+  .spicker__quickChip {
+    height: 36px;
+  }
+}

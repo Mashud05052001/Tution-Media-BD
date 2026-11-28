@@ -1,0 +1,324 @@
+/* ---------- the band ---------- */
+
+/**
+ * Navy carries the app's chrome; the glow in the corner is the role's colour —
+ * amber on the guardian's side, blue on the tutor's — so the band is warm or
+ * cool without the whole screen turning one colour.
+ */
+.shero {
+  --glow: rgba(96, 165, 250, 0.3);
+  --glow-2: rgba(56, 189, 248, 0.18);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--s8);
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(120% 140% at 100% 0%, var(--glow), transparent 46%),
+    radial-gradient(90% 120% at 0% 100%, var(--glow-2), transparent 55%),
+    linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: #fff;
+  box-shadow: 0 22px 44px -26px rgba(7, 15, 43, 0.65);
+}
+
+:root[data-role='guardian'] .shero {
+  --glow: rgba(245, 179, 1, 0.28);
+  --glow-2: rgba(37, 99, 235, 0.22);
+}
+
+/* A faint grid, so the band has texture without a picture to load. */
+.shero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, #000, transparent 85%);
+}
+
+.shero__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s5);
+}
+
+.shero__text {
+  min-width: 0;
+}
+
+.shero__hello {
+  font-size: var(--t-base);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.shero__headline {
+  margin-top: var(--s2);
+  max-width: 24ch;
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.shero__action {
+  display: flex;
+  gap: var(--s2);
+  flex-shrink: 0;
+}
+
+/* ---------- the tiles, which are the tabs ---------- */
+
+.shero__tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--tiles, 3), minmax(0, 1fr));
+  gap: var(--s3);
+  margin-top: var(--s8);
+}
+
+.shero__tile {
+  --tone: var(--amber-400);
+  --tone-soft: rgba(251, 191, 36, 0.16);
+  --tone-on: var(--amber-600);
+  --tone-on-soft: var(--amber-50);
+  --ping: rgba(245, 179, 1, 0.6);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--s4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  text-align: left;
+  transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out), transform var(--dur-fast) var(--ease-press),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.shero__tile--blue {
+  --tone: #93c5fd;
+  --tone-soft: rgba(147, 197, 253, 0.16);
+  --tone-on: var(--blue-600);
+  --tone-on-soft: var(--blue-50);
+  --ping: rgba(96, 165, 250, 0.6);
+}
+
+.shero__tile--green {
+  --tone: #6ee7b7;
+  --tone-soft: rgba(110, 231, 183, 0.16);
+  --tone-on: var(--ok-600);
+  --tone-on-soft: var(--ok-50);
+  --ping: rgba(16, 185, 129, 0.6);
+}
+
+.shero__tile--rose {
+  --tone: #fda4af;
+  --tone-soft: rgba(253, 164, 175, 0.16);
+  --tone-on: var(--bad-600);
+  --tone-on-soft: var(--bad-50);
+  --ping: rgba(225, 29, 72, 0.6);
+}
+
+.shero__tile--slate {
+  --tone: #cbd5e1;
+  --tone-soft: rgba(203, 213, 225, 0.14);
+  --tone-on: var(--ink-700);
+  --tone-on-soft: var(--surface-sunk);
+  --ping: rgba(148, 163, 184, 0.6);
+}
+
+.shero__tile:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.shero__tile:active {
+  transform: scale(0.98);
+}
+
+.shero__tile:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* The open tile turns to paper, so the list below reads as its contents. */
+.shero__tile.is-active {
+  --tone: var(--tone-on);
+  --tone-soft: var(--tone-on-soft);
+  border-color: transparent;
+  background: var(--surface);
+  color: var(--ink-900);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.55);
+}
+
+.shero__tileTop {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.shero__tileIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-sm);
+  background: var(--tone-soft);
+  color: var(--tone);
+  flex-shrink: 0;
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+.shero__tileIcon svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.4;
+}
+
+/* Something is waiting on the reader: a dot that breathes, on the one tile
+   where that is true. */
+.shero__tile.is-pulsing .shero__tileIcon::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 0 2px var(--navy-800);
+  animation: shero-ping 1.8s var(--ease-out) infinite;
+}
+
+.shero__tile.is-pulsing.is-active .shero__tileIcon::after {
+  animation-name: shero-ping-on;
+}
+
+@keyframes shero-ping {
+  0% {
+    box-shadow: 0 0 0 2px var(--navy-800), 0 0 0 2px var(--ping);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 2px var(--navy-800), 0 0 0 10px transparent;
+  }
+}
+
+@keyframes shero-ping-on {
+  0% {
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 2px var(--ping);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 10px transparent;
+  }
+}
+
+.shero__tileLabel {
+  overflow: hidden;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.86;
+}
+
+.shero__tileNum {
+  margin-top: var(--s2);
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  animation: shero-tick var(--dur-slow) var(--ease-out) backwards;
+}
+
+@keyframes shero-tick {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.shero__tileHint {
+  font-size: var(--t-sm);
+  opacity: 0.6;
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 640px) {
+  .shero {
+    padding: var(--s5);
+    border-radius: var(--r-lg);
+  }
+
+  .shero__top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s4);
+  }
+
+  .shero__action > * {
+    flex: 1;
+  }
+
+  .shero__tiles {
+    gap: var(--s2);
+    margin-top: var(--s5);
+  }
+
+  .shero__tile {
+    padding: var(--s3);
+  }
+
+  .shero__tileTop {
+    gap: 6px;
+  }
+
+  .shero__tileIcon {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+  }
+
+  .shero__tileIcon svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .shero__tileLabel {
+    font-size: var(--t-micro);
+    letter-spacing: 0.02em;
+  }
+
+  .shero__tileNum {
+    margin-top: var(--s1);
+    font-size: var(--t-2xl);
+  }
+
+  /* Three or four tiles across leave no room for a second line of words. */
+  .shero__tileHint {
+    display: none;
+  }
+}
+
+/* Four tiles on a small phone: the icon gives way to the label. */
+@media (max-width: 420px) {
+  .shero__tiles--4 .shero__tileIcon {
+    display: none;
+  }
+}

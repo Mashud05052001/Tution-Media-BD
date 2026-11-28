@@ -1,0 +1,146 @@
+/* Spaces its own children with a gap rather than margins between siblings:
+   the block mixes .sblock__* and .gpost__* children, and sibling margins meant
+   every new combination needed its own rule. */
+.sblock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-sunk);
+}
+
+.sblock__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
+}
+
+.sblock__badge {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink-900);
+  color: #fff;
+  font-size: var(--t-micro);
+  font-weight: 700;
+}
+
+.sblock__title {
+  flex: 1;
+  font-size: var(--t-base);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.sblock__remove {
+  padding: var(--s1) var(--s2);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-400);
+}
+
+.sblock__remove:hover {
+  background: var(--bad-50);
+  color: var(--bad-500);
+}
+
+.sblock__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s4);
+}
+
+.sblock__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.sblock__label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.sblock__hint {
+  font-size: var(--t-sm);
+  font-weight: 400;
+  color: var(--ink-400);
+}
+
+.sblock__input {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  outline: none;
+  background: var(--surface);
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  color: var(--ink-900);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.sblock__input:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.sblock__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.sblock__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 34px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  color: var(--ink-700);
+  cursor: pointer;
+}
+
+.sblock__chip:hover {
+  border-color: var(--line-strong);
+}
+
+.sblock__radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sblock__chip:has(.sblock__radio:checked) {
+  border-color: transparent;
+  background: var(--ink-900);
+  color: #fff;
+}
+
+.sblock__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}

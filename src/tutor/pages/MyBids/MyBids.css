@@ -1,0 +1,368 @@
+/* ---------- the list under the tiles ---------- */
+
+.tb__section {
+  margin-top: var(--s8);
+}
+
+.tb__sectionHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+.tb__sectionTitle {
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.tb__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 980px) {
+  .tb__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The hired tab stacks arrangements rather than bid cards. */
+.tb__engagements {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s4);
+}
+
+@media (min-width: 1100px) {
+  .tb__engagements {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- one bid ---------- */
+
+/**
+ * The same object as the guardian's post card — a coloured edge for the
+ * state, a tag that names it, a lift on hover — so the two halves of the app
+ * describe "where a thing stands" the same way.
+ */
+.bcard {
+  --tone: var(--blue-500);
+  --tone-ink: var(--blue-700);
+  --tone-soft: var(--blue-50);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  scroll-margin-top: calc(var(--topbar-h) + var(--s5));
+  transition: border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.bcard::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--tone);
+}
+
+.bcard:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.bcard--shortlisted {
+  --tone: var(--amber-500);
+  --tone-ink: var(--warn-700);
+  --tone-soft: var(--amber-50);
+  border-color: var(--warn-line);
+}
+
+/* A declined bid is still readable, just plainly past tense. */
+.bcard--declined {
+  --tone: var(--line-strong);
+  --tone-ink: var(--ink-500);
+  --tone-soft: var(--surface-sunk);
+}
+
+.bcard--declined .bcard__amount {
+  color: var(--ink-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bcard:hover {
+    transform: none;
+  }
+}
+
+/* ---------- top: what state, and when ---------- */
+
+.bcard__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.bcard__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 26px;
+  padding: 0 var(--s3);
+  border-radius: var(--r-full);
+  background: var(--tone-soft);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  color: var(--tone-ink);
+  white-space: nowrap;
+}
+
+.bcard__tagDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+/* Shortlisted is the one state likely to move, so its dot breathes. */
+.bcard--shortlisted .bcard__tagDot {
+  animation: bcard-breathe 1.8s var(--ease-out) infinite;
+}
+
+@keyframes bcard-breathe {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 179, 1, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px rgba(245, 179, 1, 0);
+  }
+}
+
+.bcard__when {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- head: the post, and the offer ---------- */
+
+.bcard__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+
+.bcard__lede {
+  min-width: 0;
+}
+
+.bcard__title {
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.bcard__meta {
+  margin-top: var(--s1);
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+}
+
+.bcard__price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.bcard__amount {
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-900);
+}
+
+.bcard__per {
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+}
+
+/* What they wrote, set as a quote — the guardian's bid card does the same. */
+.bcard__message {
+  padding: var(--s2) var(--s3);
+  border-left: 2px solid var(--line-strong);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--surface-sunk);
+  font-size: var(--t-sm);
+  line-height: var(--lh-base);
+  color: var(--ink-700);
+}
+
+/* ---------- foot ---------- */
+
+.bcard__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+/* The bid against their budget, as the guardian sees it. */
+.bcard__delta {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--s2);
+  border-radius: var(--r-sm);
+  background: var(--surface-sunk);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-500);
+  white-space: nowrap;
+}
+
+.bcard__delta.is-under {
+  background: var(--ok-50);
+  color: var(--ok-600);
+}
+
+.bcard__delta.is-over {
+  background: var(--warn-50);
+  color: var(--warn-700);
+}
+
+.bcard__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  margin-left: auto;
+}
+
+.bcard__view {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--blue-600);
+  text-decoration: none;
+}
+
+.bcard__view svg {
+  width: 13px;
+  height: 13px;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.bcard__view:hover svg {
+  transform: translateX(3px);
+}
+
+.bcard__hint {
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+}
+
+/* ---------- withdraw, asked in place ---------- */
+
+.bcard__actions:has(.bcard__confirm) {
+  flex-basis: 100%;
+}
+
+.bcard__confirm {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  width: 100%;
+  padding: var(--s3);
+  border: 1px solid var(--bad-line);
+  border-radius: var(--r-md);
+  background: var(--bad-50);
+  animation: rise-in var(--dur) var(--ease-out) backwards;
+}
+
+.bcard__confirmText {
+  flex: 1 1 200px;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.bcard__confirmActions {
+  display: flex;
+  gap: var(--s2);
+  margin-left: auto;
+}
+
+.bcard__confirm .bcard__withdraw {
+  border-color: transparent;
+  background: var(--bad-500);
+  color: #fff;
+}
+
+.bcard__confirm .bcard__withdraw:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--bad-600);
+  color: #fff;
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 640px) {
+  .tb__section {
+    margin-top: var(--s6);
+  }
+
+  .bcard {
+    padding: var(--s4);
+    border-radius: var(--r-lg);
+  }
+}
+
+@media (max-width: 420px) {
+  .bcard__head {
+    flex-direction: column;
+    gap: var(--s2);
+  }
+
+  .bcard__price {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--s2);
+  }
+
+  .bcard__actions {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+}

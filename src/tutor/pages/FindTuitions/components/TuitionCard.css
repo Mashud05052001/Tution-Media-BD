@@ -1,0 +1,440 @@
+/**
+ * A post on the board.
+ *
+ * The card used to be a flat bordered box that only separated from the page
+ * on hover. It now sits on the page as an object: a soft resting shadow, a
+ * wider radius, and a hover that lifts rather than merely darkens an edge.
+ */
+.tcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s5);
+  padding-left: calc(var(--s5) + 3px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+/* A quiet stripe down the leading edge, so a column of cards reads as a list
+   of distinct things rather than one long sheet of white. */
+.tcard::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--line);
+  transition: background-color var(--dur) var(--ease-out);
+}
+
+.tcard:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.tcard:hover::before {
+  background: var(--blue-500);
+}
+
+/* Gives under a press, like every other thing in the app you can tap. */
+.tcard:active:not(:has(button:active, .btn:active)) {
+  transform: translateY(0) scale(0.99);
+  transition-duration: var(--dur-fast);
+}
+
+/* The title is the card's link, stretched over all of it, so a tap anywhere
+   opens the post. The bookmark and the buttons are lifted above it. */
+.tcard__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tcard__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+.tcard__link:focus-visible {
+  outline: none;
+}
+
+.tcard:has(.tcard__link:focus-visible) {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+.tcard__save,
+.tcard__actions .btn {
+  position: relative;
+  z-index: 1;
+}
+
+/* A match is marked on the edge rather than by a badge at the top of the
+   card, so the signal costs no vertical space. */
+.tcard.is-match {
+  border-color: var(--warn-line);
+}
+
+.tcard.is-match::before,
+.tcard.is-match:hover::before {
+  background: var(--amber-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcard:hover,
+  .tcard:active {
+    transform: none;
+  }
+}
+
+/* ---------- head ---------- */
+
+.tcard__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+
+.tcard__lede {
+  min-width: 0;
+}
+
+.tcard__title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.tcard__siblings {
+  padding: 1px var(--s2);
+  border-radius: var(--r-full);
+  background: var(--surface-sunk);
+  font-family: var(--font-body);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-500);
+}
+
+.tcard__where,
+.tcard__when {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+}
+
+.tcard__where {
+  margin-top: var(--s2);
+}
+
+.tcard__when svg {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-400);
+  flex-shrink: 0;
+}
+
+/**
+ * Where it is, and who is being taught.
+ *
+ * Both are decisions a tutor makes before reading anything else on the card —
+ * can I get there, and do I teach that student — so they are marks rather
+ * than another two greys in a dotted meta line. The area carries the accent
+ * because the commute is the first thing that rules a post out.
+ */
+.tcard__area,
+.tcard__gender {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 var(--s2) 0 6px;
+  border-radius: var(--r-sm);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tcard__area svg,
+.tcard__gender svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.tcard__area {
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.tcard__area svg {
+  color: var(--blue-500);
+}
+
+.tcard__gender {
+  background: var(--surface-sunk);
+  color: var(--ink-700);
+  border: 1px solid var(--line);
+}
+
+.tcard__gender svg {
+  color: var(--ink-400);
+}
+
+/* Stays faint. It is context, not a reason to open the post. */
+.tcard__posted {
+  color: var(--ink-400);
+}
+
+.tcard__time {
+  text-transform: capitalize;
+}
+
+/* A hairline separator, so the meta line needs no punctuation. */
+.tcard__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ink-400);
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.tcard__price {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* The number is what a tutor scans the column for, so it is the one thing on
+   the card allowed to be loud. Tabular figures keep a column of prices
+   aligned on their digits rather than drifting by glyph width. */
+.tcard__amount {
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  font-weight: 800;
+  color: var(--ink-900);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tcard__per {
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+}
+
+/* ---------- subjects ---------- */
+
+.tcard__subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The ones this tutor teaches. The whole reason the post is being shown. */
+.tcard__subjects .chip--mine {
+  border-color: var(--ok-line);
+  background: var(--ok-50);
+  color: var(--ok-600);
+  font-weight: 600;
+}
+
+.tcard__subjects .chip--more {
+  color: var(--ink-400);
+}
+
+/* ---------- foot ---------- */
+
+.tcard__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+/* Two groups rather than five loose children, so a row that runs out of width
+   breaks between them instead of orphaning a button on its own line. */
+.tcard__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.tcard__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-left: auto;
+}
+
+.tcard__match {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--warn-700);
+}
+
+.tcard__match svg {
+  width: 13px;
+  height: 13px;
+}
+
+.tcard__bids {
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+}
+
+.tcard__save {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink-400);
+  transition: color var(--dur-fast) var(--ease-press), border-color var(--dur-fast) var(--ease-press),
+    background-color var(--dur-fast) var(--ease-press), transform var(--dur-fast) var(--ease-press);
+}
+
+.tcard__save:active {
+  transform: scale(0.9);
+}
+
+.tcard__save svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tcard__save:hover {
+  border-color: var(--line-strong);
+  color: var(--ink-700);
+}
+
+.tcard__save.is-on {
+  border-color: var(--warn-line);
+  background: var(--warn-50);
+  color: var(--amber-600);
+}
+
+/* Filling in is the confirmation, so it is made to be seen. */
+.tcard__save.is-on svg {
+  animation: tcard-pop var(--dur-slow) var(--ease-out);
+}
+
+@keyframes tcard-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  55% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tcard__placed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  height: 34px;
+  padding: 0 var(--s3);
+  border-radius: var(--r-md);
+  background: var(--surface-sunk);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-500);
+  white-space: nowrap;
+}
+
+.tcard__placed--shortlisted {
+  background: var(--warn-50);
+  color: var(--warn-700);
+}
+
+.tcard__placed--accepted {
+  background: var(--ok-50);
+  color: var(--ok-600);
+}
+
+.tcard__placed--declined {
+  background: var(--bad-50);
+  color: var(--bad-600);
+}
+
+@media (max-width: 520px) {
+  .tcard {
+    padding: var(--s4);
+    padding-left: calc(var(--s4) + 3px);
+    border-radius: var(--r-lg);
+  }
+
+  .tcard__head {
+    flex-direction: column;
+    gap: var(--s2);
+  }
+
+  /* Title first, then the price — reading the pay before knowing what it is
+     for puts the two in the wrong order. */
+  .tcard__price {
+    align-self: flex-start;
+  }
+
+  /* The bid count is the first thing to go when the row runs out of room. */
+  .tcard__bids {
+    display: none;
+  }
+
+  /* On a declined card the action group is a status pill plus a priced
+     button, which does not share a line with anything. Given its own row it
+     stays readable instead of being squeezed to an ellipsis. */
+  .tcard__actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .tcard__actions .btn {
+    margin-left: auto;
+  }
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .tcard__save {
+    width: 40px;
+    height: 40px;
+  }
+
+  .tcard__placed {
+    height: 40px;
+  }
+}

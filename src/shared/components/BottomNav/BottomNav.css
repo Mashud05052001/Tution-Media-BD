@@ -1,0 +1,113 @@
+/* Hidden on a wide screen, where the top bar's tabs are the nav. The
+   breakpoint matches the one at which TopBar drops its own tabs, so there is
+   never a width with two navs or none. */
+.bnav {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .bnav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    /* Clears the home indicator on a notched phone and in a Capacitor shell. */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .bnav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    /* 57px plus the 1px border is the 58px --bottom-nav reserves. */
+    height: 57px;
+    color: var(--ink-400);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--dur) var(--ease-out);
+  }
+
+  .bnav__item.is-active {
+    color: var(--ink-900);
+  }
+
+  /* The icon sits on a pill that grows in under the current tab — the same
+     cue Android's own navigation uses, so it reads without being learned. */
+  .bnav__iconWrap {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 28px;
+    border-radius: var(--r-full);
+    transition: transform var(--dur-fast) var(--ease-press);
+  }
+
+  .bnav__iconWrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--nav-pill, var(--blue-50));
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition: opacity var(--dur) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  }
+
+  .bnav__item.is-active .bnav__iconWrap::before {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .bnav__item:active .bnav__iconWrap {
+    transform: scale(0.9);
+  }
+
+  :root[data-role='guardian'] .bnav {
+    --nav-pill: #fdf0d2;
+  }
+
+  .bnav__icon {
+    position: relative;
+  }
+
+  .bnav__icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .bnav__item.is-active .bnav__icon {
+    stroke-width: 2.1;
+  }
+
+  .bnav__label {
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+
+  .bnav__badge {
+    position: absolute;
+    z-index: 1;
+    top: -4px;
+    left: 30px;
+    min-width: 15px;
+    padding: 0 4px;
+    border-radius: var(--r-full);
+    background: var(--bad-500);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 15px;
+    text-align: center;
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+}

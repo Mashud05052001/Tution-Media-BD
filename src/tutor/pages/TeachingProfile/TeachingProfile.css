@@ -1,0 +1,396 @@
+/**
+ * The tutor's setup form.
+ *
+ * It was the last screen still on its own numbers — 13.5px labels, 14.5px
+ * inputs, 28px titles, its own button styles — so it looked a size off from
+ * the guardian's post form it is the counterpart of. Everything here is on
+ * the shared scale now, and the chips and buttons match that form's.
+ */
+.tset {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: var(--s8) var(--gutter) var(--s16);
+}
+
+.tset__card {
+  padding: var(--s2) var(--s6) var(--s6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Each step slides in from the side it came from, as on the post form. */
+.tset__group:not([hidden]) {
+  animation: tset-step var(--dur-slow) var(--ease-out) backwards;
+}
+
+.tset__card.is-back .tset__group:not([hidden]) {
+  animation-name: tset-step-back;
+}
+
+@keyframes tset-step {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes tset-step-back {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+/* `hidden` on a fieldset keeps it in the form (so FormData still reads it)
+   but must actually take it out of layout — the default display rules on
+   fieldset would otherwise override the attribute. */
+.tset__group[hidden] {
+  display: none;
+}
+
+/* ---------- groups ---------- */
+
+.tset__group {
+  min-width: 0;
+  margin: var(--s6) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.tset__legend {
+  padding: 0;
+  margin-bottom: var(--s1);
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-900);
+}
+
+/* The stepper above owns the numbering, so the legend restates position
+   quietly — which also gives the step a heading that stands alone for a
+   screen reader. */
+.tset__legendOf {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-body);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+/* ---------- fields ---------- */
+
+.tset__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5);
+}
+
+.tset__field {
+  display: block;
+  margin-top: var(--s5);
+}
+
+.tset__label {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.tset__hint {
+  font-weight: 400;
+  color: var(--ink-400);
+}
+
+.tset__input {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  outline: none;
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  color: var(--ink-900);
+  transition: border-color var(--dur-fast) var(--ease-press), box-shadow var(--dur) var(--ease-out);
+}
+
+.tset__input::placeholder {
+  color: var(--ink-400);
+}
+
+.tset__input:hover:not(:focus) {
+  border-color: var(--line-strong);
+}
+
+.tset__input:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+/* A native select, so a phone opens its own wheel; drawn to match the text
+   boxes beside it, as on the post form. */
+select.tset__input {
+  padding-right: 36px;
+  appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 12px center / 16px,
+    var(--surface);
+  cursor: pointer;
+}
+
+.tset__textarea {
+  height: auto;
+  min-height: 96px;
+  padding: var(--s3);
+  line-height: var(--lh-base);
+  resize: vertical;
+}
+
+/* Errors and counters sit under the control, on the field's own rhythm. */
+.tset__field > .ferr,
+.tset__field > .fphone-wrap + .ferr {
+  margin-top: var(--s2);
+}
+
+.tset__counter {
+  display: block;
+  margin-top: var(--s1);
+  font-size: var(--t-micro);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink-400);
+}
+
+/* A label with something on its right: a count, or select-all. */
+.tset__label--split {
+  justify-content: space-between;
+}
+
+.tset__picked {
+  font-size: var(--t-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-400);
+}
+
+.tset__bulk {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s3);
+}
+
+.tset__bulkBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  color: var(--blue-600);
+}
+
+.tset__bulkBtn:hover {
+  text-decoration: underline;
+}
+
+/* ---------- chips: the post form's, so a choice looks the same everywhere ---------- */
+
+.tset__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.tset__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 36px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: var(--t-base);
+  font-weight: 500;
+  color: var(--ink-700);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color var(--dur-fast) var(--ease-press),
+    background-color var(--dur-fast) var(--ease-press), color var(--dur-fast) var(--ease-press),
+    transform var(--dur-fast) var(--ease-press);
+}
+
+.tset__chip:hover {
+  border-color: var(--line-strong);
+  color: var(--ink-900);
+}
+
+.tset__chip:active {
+  transform: scale(0.97);
+}
+
+.tset__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tset__chip:has(.tset__hidden:checked) {
+  border-color: transparent;
+  background: var(--ink-900);
+  color: #fff;
+}
+
+.tset__chip:has(.tset__hidden:focus-visible) {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+.tset__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tset__chip:has(.tset__hidden:checked) .tset__dot {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- rate ---------- */
+
+.tset__rate {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.tset__rate > .fmoney {
+  flex: 1;
+  min-width: 0;
+}
+
+.tset__rateTo {
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+}
+
+/* ---------- foot ---------- */
+
+.tset__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s4);
+  margin-top: var(--s8);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+}
+
+.tset__privacy {
+  flex: 1 1 220px;
+  max-width: 340px;
+  font-size: var(--t-sm);
+  line-height: var(--lh-base);
+  color: var(--ink-500);
+}
+
+.tset__lock {
+  width: 14px;
+  height: 14px;
+  margin-right: var(--s1);
+  vertical-align: -2px;
+  color: var(--ink-400);
+}
+
+.tset__actions {
+  display: flex;
+  gap: var(--s3);
+  margin-left: auto;
+}
+
+.tset__next svg {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.tset__next:hover svg {
+  transform: translateX(3px);
+}
+
+.tset__error {
+  margin-top: var(--s4);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--bad-line);
+  border-radius: var(--r-md);
+  background: var(--bad-50);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--bad-500);
+  animation: rise-in var(--dur) var(--ease-out) backwards;
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 680px) {
+  .tset {
+    padding: var(--s5) var(--gutter) var(--s10);
+  }
+
+  .tset__card {
+    padding: var(--s1) var(--s4) var(--s5);
+    border-radius: var(--r-lg);
+  }
+
+  .tset__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .tset__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tset__privacy {
+    flex: none;
+    order: 2;
+    max-width: none;
+  }
+
+  .tset__actions {
+    margin-left: 0;
+  }
+
+  .tset__actions .btn {
+    flex: 1;
+  }
+
+  /* 16px, or iOS zooms the page in on focus. */
+  .tset__input {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .tset__nextTo {
+    display: none;
+  }
+}

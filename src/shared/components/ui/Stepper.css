@@ -1,0 +1,102 @@
+.stepper {
+  display: flex;
+  gap: var(--s2);
+  margin: 0 0 var(--s5);
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.stepper::-webkit-scrollbar {
+  display: none;
+}
+
+.stepper__item {
+  flex: 1;
+  min-width: 0;
+}
+
+.stepper__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-family: var(--font-body);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-500);
+  text-align: left;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.stepper__btn:hover {
+  border-color: var(--line-strong);
+  color: var(--ink-900);
+}
+
+.stepper__num {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-sunk);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  color: var(--ink-500);
+  flex-shrink: 0;
+}
+
+.stepper__num svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+}
+
+.stepper__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stepper__item.is-current .stepper__btn {
+  border-color: var(--ink-900);
+  color: var(--ink-900);
+}
+
+.stepper__item.is-current .stepper__num {
+  background: var(--ink-900);
+  color: #fff;
+}
+
+.stepper__item.is-done .stepper__btn {
+  color: var(--ink-700);
+}
+
+.stepper__item.is-done .stepper__num {
+  background: var(--ok-50);
+  color: var(--ok-600);
+}
+
+@media (max-width: 760px) {
+  /* The labels do not fit four across on a phone, and a horizontal scroller
+     hides the steps you have not reached. The number alone still says where
+     you are, and the current step keeps its label. */
+  .stepper__item:not(.is-current) {
+    flex: 0 0 auto;
+  }
+
+  .stepper__item:not(.is-current) .stepper__label {
+    display: none;
+  }
+
+  .stepper__btn {
+    padding: 0 var(--s2);
+  }
+}

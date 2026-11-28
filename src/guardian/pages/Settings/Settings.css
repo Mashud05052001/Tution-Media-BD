@@ -1,0 +1,397 @@
+.gset {
+  display: block;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.gset__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-500);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gset__back:hover {
+  color: var(--ink-900);
+}
+
+.gset__backIcon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.gset__head {
+  margin-bottom: 20px;
+}
+
+.gset__title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.gset__card {
+  padding: var(--s2) var(--s6) var(--s6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- groups ---------- */
+
+.gset__group {
+  border: 0;
+  padding: 0;
+  margin: 24px 0 0;
+}
+
+.gset__rule {
+  height: 1px;
+  margin-top: 28px;
+  background: var(--line);
+}
+
+.gset__legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.gset__step {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink-900);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- fields ---------- */
+
+.gset__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.gset__field {
+  display: block;
+  margin-top: 16px;
+}
+
+.gset__field > .ferr {
+  margin-top: var(--s2);
+}
+
+.gset__below {
+  margin-top: var(--s2);
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+}
+
+.gset__label {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.gset__hint {
+  font-weight: 500;
+  color: var(--ink-400);
+}
+
+.gset__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--ink-900);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gset__input:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.gset__textarea {
+  line-height: 1.55;
+  resize: vertical;
+}
+
+/* ---------- chips ---------- */
+
+.gset__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gset__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-700);
+  cursor: pointer;
+  transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+}
+
+.gset__chip:hover {
+  border-color: #cbd5e1;
+  color: var(--ink-900);
+}
+
+.gset__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gset__chip:has(.gset__hidden:checked) {
+  background: var(--ink-900);
+  border-color: var(--ink-900);
+  color: #fff;
+}
+
+.gset__chip:has(.gset__hidden:focus-visible) {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+.gset__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.gset__chip:has(.gset__hidden:checked) .gset__dot {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- rate ---------- */
+
+.gset__rate {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gset__rateTo {
+  font-size: 13.5px;
+  color: var(--ink-400);
+}
+
+.gset__money {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gset__money:focus-within {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.gset__currency {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-400);
+}
+
+.gset__moneyInput {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+/* ---------- foot ---------- */
+
+.gset__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.gset__privacy {
+  max-width: 340px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-500);
+}
+
+.gset__lock {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 4px;
+  color: var(--ink-400);
+}
+
+.gset__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.gset__cancel,
+.gset__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 var(--s5);
+  border-radius: var(--r-md);
+  font-size: var(--t-base);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out),
+    transform var(--dur-fast) var(--ease-press);
+}
+
+.gset__cancel:active,
+.gset__submit:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.gset__cancel {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-700);
+}
+
+.gset__cancel:hover {
+  background: var(--page);
+}
+
+.gset__submit {
+  border: 0;
+  background: var(--ink-900);
+  color: #fff;
+}
+
+.gset__submit:hover {
+  background: #1e293b;
+}
+
+@media (max-width: 680px) {
+  .gset {
+    padding: 18px 14px 56px;
+  }
+
+  .gset__card {
+    padding: 4px 16px 20px;
+    border-radius: var(--r-lg);
+  }
+
+  /* 16px, or iOS zooms the page in on focus. */
+  .gset__input {
+    font-size: 16px;
+  }
+
+  .gset__row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .gset__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Side by side, so the sticky footer is one row tall, not two. */
+  .gset__actions {
+    display: flex;
+    gap: var(--s3);
+  }
+
+  .gset__cancel,
+  .gset__submit {
+    flex: 1;
+    height: 44px;
+    text-align: center;
+  }
+}
+
+.gset__error {
+  margin: 4px 0 0;
+  padding: 10px 13px;
+  border: 1px solid var(--bad-line);
+  border-radius: var(--r-sm);
+  background: var(--bad-50);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--bad-500);
+}
+
+.gset__phone input[readonly] {
+  color: var(--ink-500);
+  cursor: not-allowed;
+}
+
+button.gset__submit {
+  border: 0;
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+/* Nothing changed yet: a quiet grey button rather than a dimmed black one,
+   so it reads as "nothing to do" and not as "broken". */
+button.gset__submit:disabled {
+  background: var(--surface-sunk);
+  color: var(--ink-400);
+  cursor: default;
+}

@@ -1,0 +1,564 @@
+.find {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  gap: var(--s6);
+  width: 100%;
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: var(--s6) var(--gutter) var(--s16);
+}
+
+/* Drives the mobile drawer through CSS alone — no open/close state. */
+.find__drawerToggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- sidebar ---------- */
+
+.find__side {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--s5));
+  align-self: start;
+  max-height: calc(100vh - var(--topbar-h) - var(--s10));
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.find__drawerBar,
+.find__drawerApply,
+.find__scrim,
+.find__filterBtn {
+  display: none;
+}
+
+/* ---------- the band over the board ---------- */
+
+/**
+ * The same navy band the tutor's My Bids and the guardian's home open on,
+ * cut down to a greeting and one line: the board is a list to get into, not
+ * a dashboard to read, so this stays short enough not to push the first card
+ * off a phone screen.
+ */
+.find__hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s4);
+  margin-bottom: var(--s4);
+  padding: var(--s6);
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(120% 160% at 100% 0%, rgba(96, 165, 250, 0.3), transparent 46%),
+    radial-gradient(90% 140% at 0% 100%, rgba(56, 189, 248, 0.16), transparent 55%),
+    linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: #fff;
+  box-shadow: 0 18px 36px -24px rgba(7, 15, 43, 0.6);
+}
+
+.find__hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, #000, transparent 85%);
+}
+
+.find__heroText {
+  min-width: 0;
+}
+
+.find__hello {
+  font-size: var(--t-sm);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.find__headline {
+  margin-top: var(--s1);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.find__heroAction {
+  flex-shrink: 0;
+}
+
+.find__heroAction svg {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.find__heroAction:hover svg {
+  transform: translateX(3px);
+}
+
+.find__heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 var(--s3);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.07);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+}
+
+.find__heroBadge svg {
+  width: 13px;
+  height: 13px;
+  color: var(--amber-400);
+}
+
+@media (max-width: 640px) {
+  .find__hero {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s3);
+    padding: var(--s5);
+    border-radius: var(--r-lg);
+  }
+
+  /* On a phone the legend is one more line between the reader and the
+     first card. The amber edge explains itself after a scroll or two. */
+  .find__heroBadge {
+    display: none;
+  }
+}
+
+/* ---------- toolbar ---------- */
+
+.find__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+}
+
+.find__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: border-color var(--dur-fast) var(--ease-press), box-shadow var(--dur) var(--ease-out);
+}
+
+.find__search:focus-within {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.find__search svg {
+  width: 17px;
+  height: 17px;
+  color: var(--ink-400);
+  flex-shrink: 0;
+}
+
+.find__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--s3);
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  color: var(--ink-900);
+}
+
+.find__search input::placeholder {
+  color: var(--ink-400);
+}
+
+/* The browser's own clear cross differs on every engine; this one does not. */
+.find__search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.find__searchClear {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: calc(var(--s2) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-sunk);
+  color: var(--ink-500);
+  flex-shrink: 0;
+  animation: fade-in var(--dur) var(--ease-out) backwards;
+  transition: background-color var(--dur-fast) var(--ease-press), color var(--dur-fast) var(--ease-press);
+}
+
+.find__searchClear:hover {
+  background: var(--line);
+  color: var(--ink-900);
+}
+
+.find__search .find__searchClear svg {
+  width: 13px;
+  height: 13px;
+  color: currentColor;
+}
+
+/* ---------- what is narrowing the board ---------- */
+
+.find__applied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin: calc(var(--s1) * -1) 0 var(--s4);
+  padding: 0;
+  list-style: none;
+}
+
+.find__applied > li {
+  animation: rise-in var(--dur) var(--ease-out) backwards;
+}
+
+.find__appliedChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 var(--s2) 0 var(--s3);
+  border: 1px solid var(--blue-100);
+  border-radius: var(--r-full);
+  background: var(--blue-50);
+  font-family: var(--font-body);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--blue-700);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-press),
+    border-color var(--dur-fast) var(--ease-press), transform var(--dur-fast) var(--ease-press);
+}
+
+.find__appliedChip:hover {
+  border-color: var(--blue-500);
+}
+
+.find__appliedChip:active {
+  transform: scale(0.96);
+}
+
+.find__appliedChip svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0.7;
+}
+
+.find__appliedClear {
+  height: 30px;
+  padding: 0 var(--s2);
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+.find__appliedClear:hover {
+  color: var(--ink-900);
+  text-decoration: underline;
+}
+
+/* ---------- count row ---------- */
+
+.find__status {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+}
+
+.find__count {
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+}
+
+.find__count strong {
+  color: var(--ink-900);
+}
+
+.find__live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+}
+
+/* Breathes, because the board does refresh itself while it is open. */
+.find__liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok-500);
+  animation: find-live 2.4s var(--ease-out) infinite;
+}
+
+@keyframes find-live {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+}
+
+.find__countSkel {
+  display: inline-block;
+  width: 110px;
+  height: 12px;
+  vertical-align: middle;
+}
+
+/* ---------- the board ---------- */
+
+.find__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+}
+
+/* The cards are compact enough now that a second column stays readable well
+   before the screen runs out of width. */
+@media (min-width: 1180px) {
+  .find__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* ---------- the filter drawer, on a phone ---------- */
+
+@media (max-width: 900px) {
+  .find {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--s5) var(--gutter) var(--s10);
+  }
+
+  /* Search and Filters stay under the top bar while the board scrolls.
+     They used to scroll away with the first card, so narrowing a long board
+     meant scrolling back to the top to find the button. */
+  .find__toolbar {
+    position: sticky;
+    top: var(--topbar-h);
+    z-index: 20;
+    margin: 0 calc(var(--gutter) * -1) var(--s3);
+    padding: var(--s2) var(--gutter);
+    background: rgba(246, 248, 251, 0.92);
+    backdrop-filter: blur(10px);
+  }
+
+  .find__search,
+  .find__filterBtn {
+    height: 44px;
+  }
+
+  .find__filterBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    height: 42px;
+    padding: 0 var(--s4);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    font-size: var(--t-base);
+    font-weight: 600;
+    color: var(--ink-700);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color var(--dur-fast) var(--ease-press), transform var(--dur-fast) var(--ease-press);
+  }
+
+  .find__filterBtn:active {
+    transform: scale(0.97);
+  }
+
+  .find__filterBtn:has(.find__filterCount) {
+    border-color: var(--ink-900);
+    color: var(--ink-900);
+  }
+
+  .find__filterBtn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .find__filterCount {
+    min-width: 19px;
+    padding: 0 var(--s1);
+    border-radius: var(--r-full);
+    background: var(--ink-900);
+    color: #fff;
+    font-size: var(--t-micro);
+    font-weight: 700;
+    line-height: 19px;
+    text-align: center;
+  }
+
+  .find__side {
+    position: fixed;
+    top: 0;
+    left: 0;
+    /* Above BottomNav, which is also fixed. */
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    width: min(340px, 88vw);
+    max-height: none;
+    height: 100%;
+    padding: 0 var(--s4) var(--s4);
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--shadow-float);
+    transform: translateX(-102%);
+    visibility: hidden;
+    /* Out on the arrival curve; visibility waits for the slide to finish so
+       the closed drawer drops out of the tab order without cutting it off. */
+    transition: transform var(--dur-slow) var(--ease-out), visibility 0s linear var(--dur-slow);
+  }
+
+  .find__drawerToggle:checked ~ .find__side {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform var(--dur-slow) var(--ease-out), visibility 0s;
+  }
+
+  .find__drawerBar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--topbar-h);
+    background: var(--surface);
+    font-family: var(--font-display);
+    font-size: var(--t-lg);
+    font-weight: 700;
+  }
+
+  .find__drawerClose {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--r-md);
+    background: var(--surface-sunk);
+    color: var(--ink-500);
+    cursor: pointer;
+  }
+
+  .find__drawerClose svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .find__side .fpanel {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0 0 var(--s4);
+    border: 0;
+    scrollbar-width: thin;
+  }
+
+  /* The drawer bar already says "Filters". */
+  .find__side .fpanel__top {
+    display: none;
+  }
+
+  .find__drawerApply {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    height: 46px;
+    margin-bottom: env(safe-area-inset-bottom);
+    border-radius: var(--r-md);
+    background: var(--ink-900);
+    color: #fff;
+    font-size: var(--t-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-press);
+  }
+
+  .find__drawerApply:active {
+    transform: scale(0.98);
+  }
+
+  /* Always there and only faded, so it can fade out as well as in — a scrim
+     that went from display:none to block could only appear. */
+  .find__scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 85;
+    background: rgba(7, 15, 43, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-slow) var(--ease-out);
+  }
+
+  .find__drawerToggle:checked ~ .find__scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Said out loud, because the board is quietly shorter without it. */
+.find__notice {
+  margin: 0 0 var(--s3);
+  padding: var(--s3);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue-500);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  color: var(--ink-700);
+}
+
+.find__notice a {
+  font-weight: 600;
+  color: var(--blue-600);
+}
+
+/* Under the last card: the way past the first page. */
+.find__more {
+  margin-top: var(--s4);
+}

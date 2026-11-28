@@ -1,0 +1,392 @@
+.bmodal__layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: var(--s5);
+}
+
+.bmodal__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 15, 43, 0.5);
+  backdrop-filter: blur(2px);
+  animation: fade-in var(--dur) var(--ease-out) backwards;
+}
+
+.bmodal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(780px, 100%);
+  max-height: min(92vh, 860px);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  /* Rises out of the page it was opened from, rather than appearing. */
+  animation: bmodal-in var(--dur-slow) var(--ease-out) backwards;
+}
+
+@keyframes bmodal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+/* ---------- head ---------- */
+
+.bmodal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s5) var(--s6);
+  border-bottom: 1px solid var(--line);
+}
+
+.bmodal__title {
+  font-size: var(--t-xl);
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.bmodal__code {
+  margin-top: 2px;
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+}
+
+.bmodal__close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-md);
+  background: var(--surface-sunk);
+  color: var(--ink-500);
+  flex-shrink: 0;
+  transition: background-color var(--dur-fast) var(--ease-press), color var(--dur-fast) var(--ease-press),
+    transform var(--dur-fast) var(--ease-press);
+}
+
+.bmodal__close:hover {
+  background: var(--line);
+  color: var(--ink-900);
+}
+
+.bmodal__close:active {
+  transform: scale(0.92);
+}
+
+.bmodal__close svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- body: the post, then the offer ---------- */
+
+.bmodal__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.bmodal__detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s5) var(--s6);
+}
+
+.bmodal__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bmodal__facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  font-size: var(--t-base);
+  line-height: var(--lh-snug);
+  color: var(--ink-700);
+}
+
+.bmodal__facts svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--ink-400);
+  flex-shrink: 0;
+}
+
+.bmodal__time {
+  text-transform: capitalize;
+}
+
+.bmodal__note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  border-left: 2px solid var(--line-strong);
+  background: var(--surface-sunk);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  font-size: var(--t-base);
+  line-height: var(--lh-base);
+  color: var(--ink-700);
+}
+
+/* ---------- the offer ---------- */
+
+.bmodal__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s5) var(--s6) var(--s5) var(--s5);
+  border-left: 1px solid var(--line);
+  background: var(--surface-sunk);
+}
+
+.bmodal__budget {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+}
+
+.bmodal__budget strong {
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  color: var(--ink-900);
+}
+
+.bmodal__amount {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: border-color var(--dur-fast) var(--ease-press), box-shadow var(--dur) var(--ease-out);
+}
+
+.bmodal__amount:focus-within {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.bmodal__currency {
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  color: var(--ink-400);
+}
+
+.bmodal__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--s2);
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.bmodal__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.bmodal__presets .chip {
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-press), color var(--dur-fast) var(--ease-press),
+    border-color var(--dur-fast) var(--ease-press), transform var(--dur-fast) var(--ease-press);
+}
+
+.bmodal__presets .chip:hover:not(.chip--on) {
+  border-color: var(--line-strong);
+}
+
+.bmodal__presets .chip:active {
+  transform: scale(0.95);
+}
+
+.bmodal__hint {
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+}
+
+.bmodal__hint.is-error {
+  color: var(--bad-500);
+  font-weight: 600;
+}
+
+/* Under budget is an easy yes for a guardian; over needs a reason. */
+.bmodal__hint.is-under {
+  color: var(--ok-600);
+  font-weight: 600;
+}
+
+.bmodal__hint.is-over {
+  color: var(--warn-700);
+  font-weight: 600;
+}
+
+.bmodal__counter {
+  float: right;
+  font-weight: 500;
+  color: var(--ink-400);
+}
+
+.bmodal__error {
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--bad-line);
+  border-radius: var(--r-sm);
+  background: var(--bad-50);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--bad-500);
+}
+
+/* ---------- foot ---------- */
+
+.bmodal__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s4) var(--s6);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.bmodal__privacy {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-right: auto;
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+}
+
+.bmodal__privacy svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 760px) {
+  .bmodal__layer {
+    padding: 0;
+    place-items: end stretch;
+  }
+
+  .bmodal {
+    width: 100%;
+    max-height: 94dvh;
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    animation-name: bmodal-up;
+  }
+
+  /* A grab handle, so it reads as a sheet that came up from the bottom. */
+  .bmodal__head {
+    position: relative;
+    padding-top: var(--s6);
+  }
+
+  .bmodal__head::before {
+    content: '';
+    position: absolute;
+    top: var(--s2);
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: var(--r-full);
+    background: var(--line-strong);
+  }
+
+  .bmodal__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bmodal__head,
+  .bmodal__detail,
+  .bmodal__foot {
+    padding-left: var(--s5);
+    padding-right: var(--s5);
+  }
+
+  .bmodal__form {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: var(--s5);
+  }
+
+  /* The privacy line is reassurance, not an action; on a phone the two
+     buttons need the whole row. */
+  .bmodal__privacy {
+    display: none;
+  }
+
+  .bmodal__foot {
+    padding-bottom: calc(var(--s4) + env(safe-area-inset-bottom));
+  }
+
+  .bmodal__foot .btn {
+    flex: 1;
+  }
+}
+
+/* The rebid charge, stated before the button that incurs it. Warned rather
+   than errored: nothing has gone wrong, there is simply a price. */
+.bmodal__fee {
+  padding: var(--s3);
+  border: 1px solid var(--amber-500);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--amber-500) 10%, transparent);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  color: var(--ink-900);
+}
+
+@keyframes bmodal-up {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  /* The header is the drag handle: claim the vertical gesture for it, so the
+     browser does not also try to scroll or pull-to-refresh the page. */
+  .bmodal__head {
+    touch-action: none;
+    user-select: none;
+  }
+
+  .bmodal__close {
+    width: 40px;
+    height: 40px;
+  }
+
+  .bmodal__amount {
+    height: 56px;
+  }
+}

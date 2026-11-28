@@ -1,0 +1,453 @@
+.gbids__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  margin-bottom: var(--s4);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-500);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.gbids__back svg {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.gbids__back:hover {
+  color: var(--ink-900);
+}
+
+.gbids__back:hover svg {
+  transform: translateX(-3px);
+}
+
+/* ---------- the post these bids are for ---------- */
+
+/* The same navy-and-amber band the guardian's home opens on, so the two
+   screens read as one place rather than a list and a separate detail page. */
+.gbids__hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--s6);
+  padding: var(--s6) var(--s8);
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(110% 140% at 100% 0%, rgba(245, 179, 1, 0.24), transparent 45%),
+    linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: #fff;
+  box-shadow: 0 22px 44px -26px rgba(7, 15, 43, 0.65);
+}
+
+.gbids__heroSkel {
+  height: 260px;
+  margin-bottom: var(--s6);
+  border-radius: var(--r-xl);
+}
+
+.gbids__heroTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+}
+
+.gbids__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 26px;
+  padding: 0 var(--s3);
+  border-radius: var(--r-full);
+  background: rgba(245, 179, 1, 0.16);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  color: var(--amber-400);
+}
+
+.gbids__status.is-filled {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+.gbids__statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.gbids__code {
+  font-size: var(--t-sm);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.gbids__title {
+  margin-top: var(--s4);
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.gbids__titleArea {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.gbids__subjects {
+  margin-top: var(--s2);
+  font-size: var(--t-md);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.gbids__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  margin-top: var(--s3);
+  font-size: var(--t-sm);
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.gbids__meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.gbids__meta svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.gbids__time {
+  text-transform: capitalize;
+}
+
+/* Four numbers, set on glass across the foot of the band. */
+.gbids__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: var(--s6) 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.gbids__stat {
+  min-width: 0;
+  padding: var(--s3) var(--s4);
+}
+
+.gbids__stat + .gbids__stat {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gbids__stat dt {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.gbids__stat dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.gbids__stat dd.is-good {
+  color: #6ee7b7;
+}
+
+/* ---------- hired callout ---------- */
+
+.gbids__hired {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin: calc(var(--s2) - var(--s6)) 0 var(--s6);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--ok-line);
+  border-radius: var(--r-lg);
+  background: var(--ok-50);
+  color: var(--ink-700);
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+
+.gbids__hired:hover {
+  border-color: var(--ok-500);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.gbids__hiredIcon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ok-500);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.gbids__hiredIcon svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 3;
+}
+
+.gbids__hiredText {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--t-sm);
+}
+
+.gbids__hiredText strong {
+  color: var(--ok-600);
+}
+
+.gbids__hiredArrow {
+  width: 16px;
+  height: 16px;
+  color: var(--ok-600);
+  flex-shrink: 0;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.gbids__hired:hover .gbids__hiredArrow {
+  transform: translateX(3px);
+}
+
+/* ---------- toolbar ---------- */
+
+.gbids__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+.gbids__filters {
+  display: flex;
+  gap: var(--s1);
+  padding: 3px;
+  border-radius: var(--r-md);
+  background: var(--surface-sunk);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gbids__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 var(--s3);
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-500);
+  white-space: nowrap;
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.gbids__filter:hover {
+  color: var(--ink-900);
+}
+
+.gbids__filter.is-on {
+  background: var(--surface);
+  color: var(--ink-900);
+  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.08), 0 2px 6px -2px rgba(11, 18, 32, 0.1);
+}
+
+.gbids__filterCount {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  color: var(--ink-400);
+}
+
+.gbids__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.gbids__sortLabel {
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+}
+
+.gbids__sortSelect {
+  height: 36px;
+  padding: 0 32px 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  appearance: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 10px center / 14px,
+    var(--surface);
+  font-family: var(--font-body);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-900);
+  cursor: pointer;
+}
+
+.gbids__sortSelect:focus-visible {
+  outline: none;
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+/* ---------- list ---------- */
+
+.gbids__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  align-items: start;
+  gap: var(--s4);
+}
+
+.gbids__error {
+  margin-bottom: var(--s4);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--bad-line);
+  border-radius: var(--r-md);
+  background: var(--bad-50);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--bad-500);
+}
+
+/* The privacy promise is the product's core rule, so it is stated once, at
+   the bottom, rather than repeated beside every button. */
+.gbids__privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  margin-top: var(--s8);
+  font-size: var(--t-sm);
+  text-align: center;
+  color: var(--ink-400);
+}
+
+.gbids__privacy svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 760px) {
+  .gbids__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gbids__hero {
+    padding: var(--s5);
+    border-radius: var(--r-lg);
+  }
+
+  .gbids__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gbids__stat:nth-child(3) {
+    border-left: 0;
+  }
+
+  .gbids__stat:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .gbids__filters {
+    flex: 1 1 100%;
+  }
+
+  .gbids__filter {
+    flex: 1;
+    justify-content: center;
+    padding: 0 var(--s2);
+  }
+
+  .gbids__sort {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .gbids__sortSelect {
+    font-size: 16px;
+    height: 40px;
+  }
+
+  /**
+   * The band, cut to what a phone needs before the bids.
+   *
+   * At full size it filled the whole first screen of a 390px phone — status,
+   * title, subjects, schedule, the guardian's own street address, and four
+   * stats two-by-two — so not one bid was visible without scrolling. The
+   * address is the guardian's own and goes; the stats tighten.
+   */
+  .gbids__hero {
+    margin-bottom: var(--s4);
+    padding: var(--s4);
+  }
+
+  .gbids__title {
+    margin-top: var(--s3);
+    font-size: var(--t-xl);
+  }
+
+  .gbids__subjects {
+    margin-top: var(--s1);
+    font-size: var(--t-base);
+  }
+
+  .gbids__meta {
+    margin-top: var(--s2);
+  }
+
+  .gbids__meta > span:nth-child(2) {
+    display: none;
+  }
+
+  .gbids__stats {
+    margin-top: var(--s4);
+  }
+
+  .gbids__stat {
+    padding: var(--s2) var(--s3);
+  }
+
+  .gbids__stat dd {
+    margin-top: 0;
+    font-size: var(--t-lg);
+  }
+
+  .gbids__filter {
+    height: 38px;
+  }
+}

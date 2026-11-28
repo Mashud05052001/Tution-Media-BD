@@ -1,0 +1,774 @@
+<title>TuitionBD Frontend Handbook</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* Layout: fixed chapter rail + single reading column; flow players are
+   three-lane (browser / network / server) step machines inside the prose. */
+:root {
+  --bg:        #f6f8fc;
+  --surface:   #ffffff;
+  --surface-2: #eceff7;
+  --surface-3: #e2e7f2;
+  --line:      #d6dcea;
+  --line-soft: #e6eaf4;
+  --fg:        #131929;
+  --fg-mid:    #414b63;
+  --fg-dim:    #6b7691;
+  --accent:    #2d47c4;
+  --accent-2:  #5a74e8;
+  --accent-bg: #e6eafd;
+  --browser:   #2d47c4;
+  --browser-bg:#e6eafd;
+  --network:   #9a6514;
+  --network-bg:#fbf0dc;
+  --server:    #1b6e52;
+  --server-bg: #ddf0e8;
+  --code-bg:   #12182a;
+  --code-fg:   #dfe5f3;
+  --code-line: #253050;
+  --hl-key:    #ff9ebb;
+  --hl-str:    #9fe2a8;
+  --hl-num:    #ffc98a;
+  --hl-com:    #7183ab;
+  --hl-fn:     #8fc7ff;
+  --hl-type:   #d7b4ff;
+  --shadow:    0 1px 2px rgba(19,25,41,.06), 0 8px 24px -12px rgba(19,25,41,.18);
+  --ff-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --ff-body:    "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ff-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --rail: 282px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #0a0e18;
+    --surface:   #111726;
+    --surface-2: #171f33;
+    --surface-3: #1e273f;
+    --line:      #26314e;
+    --line-soft: #1c2439;
+    --fg:        #e9edf7;
+    --fg-mid:    #b6c0d8;
+    --fg-dim:    #8d99b6;
+    --accent:    #8ea2ff;
+    --accent-2:  #a9b8ff;
+    --accent-bg: #1a2345;
+    --browser:   #8ea2ff;
+    --browser-bg:#1a2345;
+    --network:   #e0ab54;
+    --network-bg:#33270f;
+    --server:    #5ec79c;
+    --server-bg: #0f3327;
+    --code-bg:   #080c16;
+    --code-fg:   #dfe5f3;
+    --code-line: #1b2440;
+    --shadow:    0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:        #0a0e18;
+  --surface:   #111726;
+  --surface-2: #171f33;
+  --surface-3: #1e273f;
+  --line:      #26314e;
+  --line-soft: #1c2439;
+  --fg:        #e9edf7;
+  --fg-mid:    #b6c0d8;
+  --fg-dim:    #8d99b6;
+  --accent:    #8ea2ff;
+  --accent-2:  #a9b8ff;
+  --accent-bg: #1a2345;
+  --browser:   #8ea2ff;
+  --browser-bg:#1a2345;
+  --network:   #e0ab54;
+  --network-bg:#33270f;
+  --server:    #5ec79c;
+  --server-bg: #0f3327;
+  --code-bg:   #080c16;
+  --code-fg:   #dfe5f3;
+  --code-line: #1b2440;
+  --shadow:    0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ff-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  /* iOS inflates text in landscape without this */
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent-2); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+/* ---------- top bar (mobile) ---------- */
+.topbar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 40;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar__title {
+  font-family: var(--ff-display); font-weight: 600; font-size: 1rem;
+  margin: 0; flex: 1; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; }
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .progress i { transition: width .12s linear; } }
+
+.iconbtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; padding: 0 10px;
+  background: var(--surface); color: var(--fg-mid);
+  border: 1px solid var(--line); border-radius: 8px;
+  font: 500 .8rem/1 var(--ff-body); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.iconbtn:hover { background: var(--surface-2); color: var(--fg); }
+.iconbtn:active { background: var(--surface-3); }
+
+/* ---------- shell ---------- */
+.shell { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); }
+
+/* ---------- rail ---------- */
+.rail {
+  position: sticky; top: env(safe-area-inset-top, 0px);
+  height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
+  padding: 28px 18px 40px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+.brand { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.brand__mark {
+  width: 10px; height: 10px; border-radius: 3px; flex: none;
+  background: var(--accent); transform: translateY(-1px);
+}
+.brand__name { font-family: var(--ff-display); font-size: 1.22rem; font-weight: 700; letter-spacing: -.01em; }
+.brand__sub { color: var(--fg-dim); font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 18px 18px; }
+
+.filter {
+  width: 100%; padding: 9px 11px; margin-bottom: 14px;
+  background: var(--surface-2); color: var(--fg);
+  border: 1px solid var(--line); border-radius: 8px;
+  /* 16px exactly: anything smaller makes iOS Safari zoom the page on focus */
+  font: 400 16px/1.4 var(--ff-body);
+}
+.filter::placeholder { color: var(--fg-dim); }
+
+.toc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.toc__link {
+  display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 9px; align-items: baseline;
+  padding: 7px 9px; border-radius: 8px;
+  color: var(--fg-mid); text-decoration: none; font-size: .875rem; line-height: 1.35;
+}
+.toc__link:hover { background: var(--surface-2); color: var(--fg); }
+.toc__link.is-active { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+.toc__n { font-family: var(--ff-mono); font-size: .72rem; color: var(--fg-dim); font-variant-numeric: tabular-nums; }
+.toc__link.is-active .toc__n { color: var(--accent); }
+.toc__link[data-flow="1"] .toc__t::after {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 6px;
+  border-radius: 50%; background: var(--network); vertical-align: middle;
+}
+.rail__foot { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; gap: 8px; }
+.rail__note { color: var(--fg-dim); font-size: .74rem; margin: 12px 0 0; }
+
+/* ---------- main ---------- */
+.main { min-width: 0; padding: 0 16px; }
+.doc { max-width: 74ch; margin: 0 auto; padding-block: 44px 96px; }
+
+.doc h1 {
+  font-family: var(--ff-display); font-weight: 700; font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.7rem);
+  line-height: 1.12; letter-spacing: -.02em; margin: 0 0 .5em; text-wrap: balance;
+}
+.doc h2 {
+  font-family: var(--ff-display); font-weight: 600; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.7rem);
+  line-height: 1.25; letter-spacing: -.01em; margin: 2.4em 0 .6em; text-wrap: balance;
+  padding-top: .5em; border-top: 1px solid var(--line-soft);
+}
+.doc h3 { font-family: var(--ff-display); font-weight: 600; font-size: 1.16rem; margin: 1.9em 0 .5em; text-wrap: balance; }
+.doc h4 { font-size: .98rem; font-weight: 700; margin: 1.6em 0 .4em; }
+.doc p { margin: 0 0 1.05em; }
+.doc ul, .doc ol { margin: 0 0 1.1em; padding-left: 1.35em; }
+.doc li { margin-bottom: .4em; }
+.doc li > ul, .doc li > ol { margin-top: .4em; }
+.doc strong { font-weight: 700; color: var(--fg); }
+.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2.6em 0; }
+
+.doc blockquote {
+  margin: 1.5em 0; padding: .9em 1.1em;
+  border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0;
+  background: var(--accent-bg); color: var(--fg-mid);
+}
+.doc blockquote p:last-child { margin-bottom: 0; }
+.doc blockquote strong { color: var(--fg); }
+
+.doc :not(pre) > code {
+  font-family: var(--ff-mono); font-size: .855em;
+  background: var(--surface-3); color: var(--fg);
+  padding: .12em .36em; border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.codewrap { position: relative; margin: 1.3em 0; }
+.doc pre {
+  margin: 0; padding: 16px 18px;
+  background: var(--code-bg); color: var(--code-fg);
+  border: 1px solid var(--code-line); border-radius: 12px;
+  overflow-x: auto; font-size: .82rem; line-height: 1.6;
+}
+.doc pre code { font-family: var(--ff-mono); background: none; padding: 0; color: inherit; }
+.copy {
+  position: absolute; top: 8px; right: 8px; z-index: 1;
+  padding: 5px 10px; border-radius: 6px;
+  background: rgba(255,255,255,.07); color: #aab6d4;
+  background-clip: padding-box;
+  border: 1px solid rgba(255,255,255,.12);
+  font: 500 .7rem/1.5 var(--ff-body); cursor: pointer; opacity: 0; transition: opacity .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.codewrap:hover .copy, .copy:focus-visible { opacity: 1; }
+.copy:hover { background: rgba(255,255,255,.14); color: #fff; }
+/* No hover on a touch screen, so the button has to be there already. */
+@media (hover: none), (pointer: coarse) {
+  .copy { opacity: 1; background: rgba(255,255,255,.1); }
+}
+@media (prefers-reduced-motion: reduce) { .copy { transition: none; } }
+
+.tablewrap { overflow-x: auto; margin: 1.4em 0; border: 1px solid var(--line); border-radius: 12px; }
+.doc table { border-collapse: collapse; width: 100%; font-size: .875rem; }
+.doc th, .doc td { padding: 9px 13px; text-align: left; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+.doc th { background: var(--surface-2); font-weight: 600; font-size: .78rem; letter-spacing: .03em; text-transform: uppercase; color: var(--fg-dim); white-space: nowrap; }
+.doc tbody tr:last-child td { border-bottom: 0; }
+.doc td code { white-space: nowrap; }
+
+/* syntax */
+.hljs-keyword, .hljs-built_in, .hljs-literal { color: var(--hl-key); }
+.hljs-string, .hljs-regexp, .hljs-template-tag { color: var(--hl-str); }
+.hljs-number { color: var(--hl-num); }
+.hljs-comment, .hljs-quote { color: var(--hl-com); font-style: italic; }
+.hljs-title, .hljs-title.function_, .hljs-section { color: var(--hl-fn); }
+.hljs-type, .hljs-title.class_, .hljs-attr, .hljs-property { color: var(--hl-type); }
+.hljs-tag { color: var(--hl-com); }
+.hljs-name { color: var(--hl-fn); }
+.hljs-attribute, .hljs-variable, .hljs-params { color: var(--code-fg); }
+.hljs-meta { color: var(--hl-com); }
+
+/* ---------- flow player ---------- */
+.flow {
+  margin: 2em 0 2.4em;
+  border: 1px solid var(--line); border-radius: 16px;
+  background: var(--surface); box-shadow: var(--shadow); overflow: hidden;
+}
+.flow__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 16px; border-bottom: 1px solid var(--line-soft); }
+.flow__eyebrow { font: 600 .68rem/1 var(--ff-body); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-dim); }
+.flow__title { font-family: var(--ff-display); font-size: 1.08rem; font-weight: 600; margin: 0; flex: 1 1 100%; }
+.flow__tools { display: flex; gap: 6px; margin-left: auto; }
+
+.flow__rail { display: flex; gap: 0; overflow-x: auto; padding: 14px 16px 4px; scrollbar-width: thin; }
+.step {
+  flex: none; display: flex; align-items: center; gap: 0;
+  background: none; border: 0; padding: 0; cursor: pointer;
+}
+.step__dot {
+  display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 9px;
+  background: var(--surface-2); color: var(--fg-dim);
+  border: 1px solid var(--line);
+  font: 600 .76rem/1 var(--ff-mono); font-variant-numeric: tabular-nums;
+  transition: transform .18s, background .18s, color .18s, border-color .18s;
+}
+.step__join { width: 18px; height: 2px; background: var(--line); flex: none; }
+.step:hover .step__dot { border-color: var(--accent); color: var(--accent); }
+.step.is-done .step__dot { background: var(--surface-3); color: var(--fg-mid); }
+.step.is-active .step__dot { transform: scale(1.14); }
+.step[data-lane="browser"].is-active .step__dot { background: var(--browser); border-color: var(--browser); color: #fff; }
+.step[data-lane="network"].is-active .step__dot { background: var(--network); border-color: var(--network); color: #fff; }
+.step[data-lane="server"].is-active  .step__dot { background: var(--server);  border-color: var(--server);  color: #fff; }
+@media (prefers-reduced-motion: reduce) { .step__dot { transition: none; } .step.is-active .step__dot { transform: none; } }
+
+.flow__lanes { display: flex; gap: 14px; flex-wrap: wrap; padding: 2px 16px 12px; }
+.lane { display: inline-flex; align-items: center; gap: 6px; font-size: .72rem; color: var(--fg-dim); }
+.lane__swatch { width: 9px; height: 9px; border-radius: 3px; }
+.lane--browser .lane__swatch { background: var(--browser); }
+.lane--network .lane__swatch { background: var(--network); }
+.lane--server  .lane__swatch { background: var(--server); }
+
+.flow__body { padding: 0 16px 16px; }
+.panel { border-radius: 12px; border: 1px solid var(--line); overflow: hidden; }
+.panel__top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 13px; }
+.panel[data-lane="browser"] .panel__top { background: var(--browser-bg); }
+.panel[data-lane="network"] .panel__top { background: var(--network-bg); }
+.panel[data-lane="server"]  .panel__top { background: var(--server-bg); }
+.panel__tag { font: 600 .64rem/1 var(--ff-body); letter-spacing: .1em; text-transform: uppercase; padding: 4px 7px; border-radius: 5px; background: var(--surface); }
+.panel[data-lane="browser"] .panel__tag { color: var(--browser); }
+.panel[data-lane="network"] .panel__tag { color: var(--network); }
+.panel[data-lane="server"]  .panel__tag { color: var(--server); }
+.panel__file { font-family: var(--ff-mono); font-size: .76rem; color: var(--fg-mid); overflow-wrap: anywhere; }
+.panel__main { padding: 13px; background: var(--surface); }
+.panel__title { font-weight: 700; font-size: .98rem; margin: 0 0 .35em; }
+.panel__detail { margin: 0 0 .9em; color: var(--fg-mid); font-size: .92rem; }
+.panel__detail:last-child { margin-bottom: 0; }
+.panel__passes {
+  display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap;
+  margin: 0 0 .9em; padding: 8px 10px; border-radius: 8px; background: var(--surface-2);
+  font-size: .84rem;
+}
+.panel__passes b { font: 600 .64rem/1.6 var(--ff-body); letter-spacing: .09em; text-transform: uppercase; color: var(--fg-dim); }
+.panel__passes code { font-family: var(--ff-mono); font-size: .8rem; overflow-wrap: anywhere; }
+.panel pre { font-size: .78rem; }
+
+.flow__nav { display: flex; align-items: center; gap: 8px; padding: 0 16px 14px; }
+.flow__count { font: 500 .78rem/1 var(--ff-mono); color: var(--fg-dim); font-variant-numeric: tabular-nums; margin-left: auto; }
+
+/* ---------- page nav ---------- */
+.pagenav { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 3.5em; padding-top: 1.6em; border-top: 1px solid var(--line); }
+.pagenav a {
+  flex: 1 1 220px; min-width: 0; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+  text-decoration: none; color: var(--fg);
+}
+.pagenav a:hover { border-color: var(--accent); }
+.pagenav span { display: block; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-dim); margin-bottom: 2px; }
+.pagenav b { font-family: var(--ff-display); font-weight: 600; font-size: 1rem; }
+.pagenav .next { text-align: right; }
+
+.scrim { display: none; }
+
+@media (max-width: 900px) {
+  .topbar { display: flex; }
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .rail {
+    position: fixed; inset: 0 auto 0 0; z-index: 50;
+    width: min(86vw, 330px); height: 100dvh;
+    transform: translateX(-102%); transition: transform .22s ease;
+    box-shadow: var(--shadow);
+    padding-top: calc(20px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  }
+  body.nav-open .rail { transform: none; }
+  body.nav-open { overflow: hidden; }
+  body.nav-open .scrim { display: block; position: fixed; inset: 0; z-index: 45; background: rgba(8,12,22,.5); }
+  .doc { padding-block: 28px 80px; }
+  /* Bigger hit areas once a finger is the pointer. */
+  .toc__link { padding: 11px 10px; font-size: .95rem; }
+  .iconbtn { min-height: 40px; padding: 0 12px; }
+  @media (prefers-reduced-motion: reduce) { .rail { transition: none; } }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 640px) {
+  .doc { padding-block: 22px 72px; }
+
+  /* Tighter vertical rhythm: the desktop spacing wastes a lot of a small screen. */
+  .doc h1 { margin-bottom: .4em; }
+  .doc h2 { margin: 1.9em 0 .5em; font-size: 1.3rem; }
+  .doc h3 { margin: 1.5em 0 .4em; font-size: 1.08rem; }
+  .doc h4 { margin: 1.4em 0 .35em; }
+  .doc hr { margin: 2em 0; }
+  .doc ul, .doc ol { padding-left: 1.15em; }
+  .doc blockquote { padding: .8em .95em; margin: 1.2em 0; }
+
+  /* Code still scrolls sideways in its own box, but fits more per line. */
+  .doc pre { font-size: .74rem; padding: 13px 14px; border-radius: 10px; line-height: 1.55; }
+  .panel pre { font-size: .71rem; }
+  .doc :not(pre) > code { font-size: .83em; }
+
+  /* Tables: let everything wrap rather than forcing a long sideways scroll. */
+  .doc table { font-size: .8rem; }
+  .doc th, .doc td { padding: 8px 10px; }
+  .doc th { white-space: normal; }
+  .doc td code { white-space: normal; }
+
+  /* Flow player */
+  .flow { margin: 1.6em 0 1.9em; border-radius: 14px; }
+  .flow__head { padding: 12px; }
+  .flow__rail { padding: 12px 12px 4px; }
+  .flow__lanes { padding: 2px 12px 10px; }
+  .flow__body { padding: 0 12px 12px; }
+  .flow__nav { padding: 0 12px 12px; }
+  .flow__title { font-size: 1.02rem; }
+  .step__dot { width: 36px; height: 36px; border-radius: 11px; font-size: .8rem; }
+  .step__join { width: 13px; }
+  .flow__nav .iconbtn { flex: 1; }
+
+  .pagenav { gap: 10px; margin-top: 2.6em; }
+  .pagenav a { flex: 1 1 100%; }
+  .pagenav .next { text-align: left; }
+}
+</style>
+
+<div class="topbar">
+  <button class="iconbtn" id="navToggle" aria-label="Chapters">☰ Chapters</button>
+  <p class="topbar__title" id="topTitle">TuitionBD Handbook</p>
+  <button class="iconbtn" id="themeToggleM" aria-label="Toggle theme">◐</button>
+  <span class="progress" aria-hidden="true"><i id="progressBar"></i></span>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Chapters">
+    <div class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">TuitionBD</span></div>
+    <p class="brand__sub">Frontend Handbook</p>
+    <input class="filter" id="filter" type="search" placeholder="Filter chapters…" aria-label="Filter chapters">
+    <ul class="toc" id="toc"></ul>
+    <div class="rail__foot">
+      <button class="iconbtn" id="themeToggle">◐ Theme</button>
+      <button class="iconbtn" id="expandAll" title="Play every flow on this page">▶ Flows</button>
+    </div>
+    <p class="rail__note">Chapters with a dot carry a clickable flow player. Use ← → to step through one.</p>
+  </nav>
+
+  <main class="main">
+    <article class="doc" id="doc"></article>
+  </main>
+</div>
+
+<script id="payload" type="application/json">__TUTORIAL_PAYLOAD__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+(function () {
+  var PAYLOAD = JSON.parse(document.getElementById('payload').textContent);
+  var CHAPTERS = PAYLOAD.chapters;
+  var FLOWS = PAYLOAD.flows;
+
+  var doc = document.getElementById('doc');
+  var toc = document.getElementById('toc');
+  var topTitle = document.getElementById('topTitle');
+
+  /* ---------- theme ---------- */
+  function readTheme() { try { return localStorage.getItem('tb.theme'); } catch (e) { return null; } }
+  var stored = readTheme();
+  if (stored === 'dark' || stored === 'light') document.documentElement.setAttribute('data-theme', stored);
+  function toggleTheme() {
+    var now = document.documentElement.getAttribute('data-theme');
+    if (!now) now = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = now === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('tb.theme', next); } catch (e) {}
+  }
+  document.getElementById('themeToggle').onclick = toggleTheme;
+  document.getElementById('themeToggleM').onclick = toggleTheme;
+
+  /* ---------- mobile nav ---------- */
+  function closeNav() { document.body.classList.remove('nav-open'); }
+  document.getElementById('navToggle').onclick = function () { document.body.classList.toggle('nav-open'); };
+  document.getElementById('scrim').onclick = closeNav;
+  // Tapping the chapter you are already on fires no hashchange, so close here too.
+  toc.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
+
+  /* ---------- reading progress (the long chapters need it on a phone) ---------- */
+  var bar = document.getElementById('progressBar');
+  var ticking = false;
+  function drawProgress() {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - innerHeight;
+    var pct = max > 8 ? Math.min(100, Math.max(0, (scrollY / max) * 100)) : 0;
+    bar.style.width = pct + '%';
+  }
+  addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(drawProgress); }
+  }, { passive: true });
+  addEventListener('resize', drawProgress, { passive: true });
+
+  /* ---------- markdown ---------- */
+  marked.setOptions({ gfm: true, breaks: false });
+
+  function highlight(code, lang) {
+    var map = { tsx: 'typescript', jsx: 'javascript', ts: 'typescript', js: 'javascript', py: 'python', sh: 'bash', html: 'xml' };
+    var l = map[lang] || lang;
+    try {
+      if (l && hljs.getLanguage(l)) return hljs.highlight(code, { language: l }).value;
+      return hljs.highlightAuto(code).value;
+    } catch (e) { return null; }
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function codeBlock(code, lang) {
+    var hi = highlight(code, lang);
+    return '<div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="hljs">' +
+      (hi != null ? hi : esc(code)) + '</code></pre></div>';
+  }
+
+  var renderer = new marked.Renderer();
+  renderer.code = function (code, infostring) {
+    var text = typeof code === 'object' && code !== null ? code.text : code;
+    var lang = typeof code === 'object' && code !== null ? code.lang : infostring;
+    return codeBlock(text, (lang || '').split(/\s+/)[0]);
+  };
+
+  function renderMarkdown(md) {
+    var html = marked.parse(md, { renderer: renderer });
+    var wrap = document.createElement('div');
+    wrap.innerHTML = html;
+    // wrap tables so wide ones scroll inside their own container
+    wrap.querySelectorAll('table').forEach(function (t) {
+      if (t.parentElement && t.parentElement.classList.contains('tablewrap')) return;
+      var d = document.createElement('div');
+      d.className = 'tablewrap';
+      t.parentNode.insertBefore(d, t);
+      d.appendChild(t);
+    });
+    // rewrite inter-chapter links
+    wrap.querySelectorAll('a[href$=".md"]').forEach(function (a) {
+      var file = a.getAttribute('href').replace(/^.*\//, '');
+      var ch = CHAPTERS.find(function (c) { return c.file === file; });
+      if (ch) a.setAttribute('href', '#' + ch.id);
+    });
+    return wrap;
+  }
+
+  /* ---------- flow player ---------- */
+  var LANE_LABEL = { browser: 'Browser', network: 'Network', server: 'Server' };
+
+  function buildFlow(flow) {
+    var root = document.createElement('section');
+    root.className = 'flow';
+    root.setAttribute('aria-label', flow.title);
+
+    var head = document.createElement('div');
+    head.className = 'flow__head';
+    head.innerHTML =
+      '<span class="flow__eyebrow">Interactive flow</span>' +
+      '<div class="flow__tools">' +
+        '<button class="iconbtn" data-act="play">▶ Play</button>' +
+        '<button class="iconbtn" data-act="reset">↺</button>' +
+      '</div>' +
+      '<h3 class="flow__title">' + esc(flow.title) + '</h3>';
+    root.appendChild(head);
+
+    var rail = document.createElement('div');
+    rail.className = 'flow__rail';
+    flow.steps.forEach(function (s, i) {
+      if (i) {
+        var j = document.createElement('span');
+        j.className = 'step__join';
+        rail.appendChild(j);
+      }
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'step';
+      b.dataset.lane = s.lane;
+      b.dataset.i = String(i);
+      b.title = s.title;
+      b.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + s.title);
+      b.innerHTML = '<span class="step__dot">' + (i + 1) + '</span>';
+      rail.appendChild(b);
+    });
+    root.appendChild(rail);
+
+    var lanes = document.createElement('div');
+    lanes.className = 'flow__lanes';
+    var used = [];
+    flow.steps.forEach(function (s) { if (used.indexOf(s.lane) === -1) used.push(s.lane); });
+    lanes.innerHTML = used.map(function (l) {
+      return '<span class="lane lane--' + l + '"><span class="lane__swatch"></span>' + LANE_LABEL[l] + '</span>';
+    }).join('');
+    root.appendChild(lanes);
+
+    var body = document.createElement('div');
+    body.className = 'flow__body';
+    var panel = document.createElement('div');
+    panel.className = 'panel';
+    body.appendChild(panel);
+    root.appendChild(body);
+
+    var nav = document.createElement('div');
+    nav.className = 'flow__nav';
+    nav.innerHTML =
+      '<button class="iconbtn" data-act="prev">← Back</button>' +
+      '<button class="iconbtn" data-act="next">Next →</button>' +
+      '<span class="flow__count"></span>';
+    root.appendChild(nav);
+
+    var at = 0, timer = null;
+
+    function draw() {
+      var s = flow.steps[at];
+      panel.dataset.lane = s.lane;
+      panel.innerHTML =
+        '<div class="panel__top">' +
+          '<span class="panel__tag">' + LANE_LABEL[s.lane] + '</span>' +
+          '<span class="panel__file">' + esc(s.file || '—') + '</span>' +
+        '</div>' +
+        '<div class="panel__main">' +
+          '<p class="panel__title">' + (at + 1) + '. ' + esc(s.title) + '</p>' +
+          (s.passes ? '<p class="panel__passes"><b>Carries</b><code>' + esc(s.passes) + '</code></p>' : '') +
+          '<p class="panel__detail">' + s.detail + '</p>' +
+          (s.code ? codeBlock(s.code, s.lang || 'tsx') : '') +
+        '</div>';
+      rail.querySelectorAll('.step').forEach(function (b) {
+        var i = Number(b.dataset.i);
+        b.classList.toggle('is-active', i === at);
+        b.classList.toggle('is-done', i < at);
+      });
+      nav.querySelector('.flow__count').textContent = (at + 1) + ' / ' + flow.steps.length;
+      var active = rail.querySelector('.step.is-active');
+      if (active) active.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }
+
+    function go(i) {
+      at = Math.max(0, Math.min(flow.steps.length - 1, i));
+      draw();
+    }
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+      head.querySelector('[data-act="play"]').textContent = '▶ Play';
+    }
+    function play() {
+      if (timer) { stop(); return; }
+      if (at >= flow.steps.length - 1) at = -1;
+      head.querySelector('[data-act="play"]').textContent = '❚❚ Pause';
+      timer = setInterval(function () {
+        if (at >= flow.steps.length - 1) { stop(); return; }
+        go(at + 1);
+      }, 2600);
+      go(at + 1);
+    }
+
+    rail.addEventListener('click', function (e) {
+      var b = e.target.closest('.step');
+      if (!b) return;
+      stop();
+      go(Number(b.dataset.i));
+    });
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]');
+      if (!b) return;
+      var act = b.dataset.act;
+      if (act === 'next') { stop(); go(at + 1); }
+      else if (act === 'prev') { stop(); go(at - 1); }
+      else if (act === 'reset') { stop(); go(0); }
+      else if (act === 'play') { play(); }
+    });
+    root.tabIndex = -1;
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(at + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(at - 1); }
+    });
+
+    root._play = play;
+    draw();
+    return root;
+  }
+
+  /* ---------- copy buttons ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.copy');
+    if (!b) return;
+    var pre = b.parentElement.querySelector('pre');
+    var text = pre ? pre.innerText : '';
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); };
+    try {
+      navigator.clipboard.writeText(text).then(done, function () {
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        b.textContent = 'Selected';
+        setTimeout(function () { b.textContent = 'Copy'; }, 1400);
+      });
+    } catch (err) { done(); }
+  });
+
+  /* ---------- table of contents ---------- */
+  CHAPTERS.forEach(function (c) {
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.className = 'toc__link';
+    a.href = '#' + c.id;
+    a.dataset.id = c.id;
+    if (FLOWS[c.id]) a.dataset.flow = '1';
+    a.innerHTML = '<span class="toc__n">' + esc(c.n) + '</span><span class="toc__t">' + esc(c.nav) + '</span>';
+    li.appendChild(a);
+    toc.appendChild(li);
+  });
+
+  document.getElementById('filter').addEventListener('input', function (e) {
+    var q = e.target.value.trim().toLowerCase();
+    toc.querySelectorAll('.toc__link').forEach(function (a) {
+      var hit = !q || a.textContent.toLowerCase().indexOf(q) !== -1;
+      a.parentElement.hidden = !hit;
+    });
+  });
+
+  /* ---------- render a chapter ---------- */
+  var currentFlows = [];
+
+  function show(id, push) {
+    var i = CHAPTERS.findIndex(function (c) { return c.id === id; });
+    if (i === -1) i = 0;
+    var c = CHAPTERS[i];
+
+    doc.replaceChildren();
+    currentFlows = [];
+
+    var content = renderMarkdown(c.md);
+
+    var flow = FLOWS[c.id];
+    if (flow) {
+      var anchor = content.querySelector('h2') || content.querySelector('hr');
+      var node = buildFlow(flow);
+      if (anchor) content.insertBefore(node, anchor);
+      else content.appendChild(node);
+      currentFlows.push(node);
+    }
+
+    while (content.firstChild) doc.appendChild(content.firstChild);
+
+    var nav = document.createElement('nav');
+    nav.className = 'pagenav';
+    var prev = CHAPTERS[i - 1], next = CHAPTERS[i + 1];
+    if (prev) nav.innerHTML += '<a href="#' + prev.id + '"><span>Previous</span><b>' + esc(prev.nav) + '</b></a>';
+    if (next) nav.innerHTML += '<a class="next" href="#' + next.id + '"><span>Next</span><b>' + esc(next.nav) + '</b></a>';
+    if (nav.children.length) doc.appendChild(nav);
+
+    toc.querySelectorAll('.toc__link').forEach(function (a) {
+      a.classList.toggle('is-active', a.dataset.id === c.id);
+      if (a.dataset.id === c.id) a.scrollIntoView({ block: 'nearest' });
+    });
+    topTitle.textContent = c.nav;
+    document.title = c.nav + ' — TuitionBD Handbook';
+    if (push) history.replaceState(null, '', '#' + c.id);
+    window.scrollTo({ top: 0 });
+    closeNav();
+    drawProgress();
+  }
+
+  document.getElementById('expandAll').onclick = function () {
+    if (currentFlows[0] && currentFlows[0]._play) { currentFlows[0]._play(); currentFlows[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  };
+
+  window.addEventListener('hashchange', function () {
+    show((location.hash || '').replace('#', '') || CHAPTERS[0].id, false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target.matches('input, textarea')) return;
+    if (e.target.closest('.flow')) return;
+    var i = CHAPTERS.findIndex(function (c) { return '#' + c.id === location.hash; });
+    if (e.key === 'ArrowRight' && CHAPTERS[i + 1]) location.hash = CHAPTERS[i + 1].id;
+    if (e.key === 'ArrowLeft' && CHAPTERS[i - 1]) location.hash = CHAPTERS[i - 1].id;
+  });
+
+  show((location.hash || '').replace('#', '') || CHAPTERS[0].id, true);
+})();
+</script>

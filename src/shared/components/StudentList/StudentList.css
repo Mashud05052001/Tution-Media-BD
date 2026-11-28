@@ -1,0 +1,89 @@
+.slist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each student is a block of their own — siblings must read as separate
+   people, not one run-on list of subjects. */
+.slist__student {
+  padding: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-sunk);
+}
+
+.slist__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+}
+
+.slist__no {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ink-900);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.slist__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.slist__bullet {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ink-400);
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+/* Class and medium are the two facts a tutor scans for, so they carry equal
+   weight; gender stays secondary. */
+.slist__class,
+.slist__medium {
+  font-size: var(--t-base);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.slist__subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slist__subject {
+  padding: 2px var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-size: var(--t-sm);
+  color: var(--ink-700);
+}
+
+.slist__subject.is-match {
+  border-color: var(--ok-line);
+  background: var(--ok-50);
+  color: var(--ok-600);
+  font-weight: 600;
+}

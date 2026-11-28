@@ -1,0 +1,207 @@
+/* ---------- the inline error under a field ---------- */
+
+.ferr {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  color: var(--bad-600);
+  animation: ferr-in var(--dur) var(--ease-out) backwards;
+}
+
+.ferr::before {
+  content: '!';
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--bad-500);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+@keyframes ferr-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* A field with a message under it turns red too, so the eye finds it from
+   across the form. */
+[data-field]:has(> .ferr)
+  :is(input:not([type='hidden'], [type='radio'], [type='checkbox']), select, textarea),
+[data-field]:has(> .ferr) :is(.fphone, .fmoney, .spicker__field) {
+  border-color: var(--bad-500) !important;
+  box-shadow: 0 0 0 3px var(--bad-50) !important;
+}
+
+/* Inputs inside the composite boxes carry no border of their own. */
+[data-field]:has(> .ferr) :is(.fphone, .fmoney, .spicker__field) input {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ---------- phone ---------- */
+
+.fphone-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.fphone {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.fphone:focus-within {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.fphone.is-invalid {
+  border-color: var(--bad-500);
+  box-shadow: 0 0 0 3px var(--bad-50);
+}
+
+.fphone__cc {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--s3);
+  border-right: 1px solid var(--line);
+  background: var(--surface-sunk);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+.fphone__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--s3);
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--t-md);
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-900);
+}
+
+.fphone__input::placeholder {
+  color: var(--ink-400);
+}
+
+.fphone__ok {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: var(--s3);
+  border-radius: 50%;
+  background: var(--ok-50);
+  color: var(--ok-600);
+  flex-shrink: 0;
+  animation: fade-in var(--dur) var(--ease-out) backwards;
+}
+
+.fphone__ok svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- money ---------- */
+
+.fmoney {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: 0 var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.fmoney--lg {
+  height: 52px;
+}
+
+.fmoney--md {
+  height: 44px;
+}
+
+.fmoney:focus-within {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+/* Neither Outfit nor Inter has a taka sign, so the fallback drew it at a
+   much smaller size than the digits. Asked for from the system fonts that
+   carry Bengali, at a size that matches. */
+.fmoney__cc {
+  font-family: 'Nirmala UI', 'Noto Sans Bengali', 'Segoe UI', system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink-400);
+}
+
+.fmoney--md .fmoney__cc {
+  font-size: 20px;
+}
+
+.fmoney__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--s1);
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-900);
+}
+
+.fmoney--md .fmoney__input {
+  font-size: var(--t-lg);
+}
+
+.fmoney__per {
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  /* 16px or more, or iOS zooms the page on focus. */
+  .fphone__input {
+    font-size: 16px;
+  }
+
+  .fmoney--md .fmoney__input {
+    font-size: 17px;
+  }
+}

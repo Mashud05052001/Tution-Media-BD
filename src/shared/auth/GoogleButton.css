@@ -1,0 +1,20 @@
+.gbtn {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+  /* Google renders its own iframe here; it comes in at a fixed width, so the
+     wrapper centres it rather than trying to stretch it. */
+  min-height: 44px;
+}
+
+.gbtn.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.gbtn__failed {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--ink-500);
+  text-align: center;
+}

@@ -1,0 +1,927 @@
+/**
+ * Design tokens.
+ *
+ * Every page used to pick its own padding, font size and radius — there were
+ * sixteen distinct type sizes between 10.5px and 28px, most of them a fraction
+ * apart. Nothing looked broken on its own and the whole thing looked unfinished.
+ *
+ * These are the only values a screen may use. The scales are deliberately
+ * short: if a choice is not on the scale, the answer is the nearest one on it.
+ */
+
+:root {
+  /* ---------- colour ---------- */
+
+  /* Brand. Navy carries the app chrome, blue carries action, amber is kept
+     for the guardian's one primary call to action and nothing else. */
+  --navy-900: #070f2b;
+  --navy-800: #0d1740;
+  --navy-700: #16255e;
+
+  --blue-700: #1d4ed8;
+  --blue-600: #2563eb;
+  --blue-500: #3b82f6;
+  --blue-100: #dbe7fe;
+  --blue-50: #eff5ff;
+
+  --amber-600: #d97706;
+  --amber-500: #f5b301;
+  --amber-400: #fbbf24;
+  --amber-50: #fffbeb;
+
+  /* Semantic. One green, one amber, one rose — states, never decoration. */
+  --ok-600: #047857;
+  --ok-500: #10b981;
+  --ok-50: #ecfdf5;
+  --ok-line: #a7f3d0;
+
+  --warn-700: #a16207;
+  --warn-500: #f59e0b;
+  --warn-50: #fffbeb;
+  --warn-line: #fde68a;
+
+  --bad-600: #be123c;
+  --bad-500: #e11d48;
+  --bad-50: #fff1f2;
+  --bad-line: #fecdd3;
+
+  --violet-500: #7c3aed;
+  --violet-50: #f5f3ff;
+
+  /* Neutrals. Four inks, not seven: heading, body, secondary, faint. */
+  --ink-900: #0b1220;
+  --ink-700: #334155;
+  --ink-500: #64748b;
+  --ink-400: #94a3b8;
+
+  --line: #e6eaf0;
+  --line-strong: #cfd6e1;
+  --surface: #ffffff;
+  --surface-sunk: #f7f9fc;
+  --page: #f6f8fb;
+
+  /* ---------- space: 4px base, and nothing between the steps ---------- */
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+  --s16: 64px;
+
+  /* ---------- type: five sizes, each with a line height ---------- */
+
+  --t-micro: 11.5px; /* uppercase labels, badge counts */
+  --t-sm: 13px; /* secondary text, meta lines */
+  --t-base: 14px; /* body, controls, most things */
+  --t-md: 15px; /* emphasis inside a card */
+  --t-lg: 18px; /* card and section titles */
+  --t-xl: 22px; /* numbers worth reading across a room */
+  --t-2xl: 26px; /* page title */
+
+  --lh-tight: 1.25;
+  --lh-snug: 1.4;
+  --lh-base: 1.55;
+
+  --font-display: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* ---------- shape ---------- */
+
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-full: 999px;
+
+  /**
+   * One shadow shape for every card in the app, tinted by whose screen it is
+   * on: cool on the tutor's side, warm on the guardian's. Same weight, same
+   * geometry — only the hue differs, so the two sides feel like one product
+   * while a card still tells you which half you are in. The layouts set
+   * `data-role` on <html>; anything outside them falls back to plain ink.
+   */
+  --card-tint: 11 18 32;
+  --shadow-card: 0 1px 2px rgb(var(--card-tint) / 0.05),
+    0 6px 18px -8px rgb(var(--card-tint) / 0.14);
+  --shadow-card-hover: 0 2px 4px rgb(var(--card-tint) / 0.07),
+    0 14px 30px -12px rgb(var(--card-tint) / 0.26);
+
+  /* Overlays stay neutral — a dialog is not on anybody's side. */
+  --shadow-pop: 0 4px 6px rgba(11, 18, 32, 0.04), 0 12px 32px rgba(11, 18, 32, 0.12);
+  --shadow-float: 0 18px 48px rgba(7, 15, 43, 0.22);
+
+  /* ---------- motion ---------- */
+
+  /* One curve for things arriving, one for things responding to a press.
+     The old transitions were all `ease` at 0.13–0.16s, which starts slow and
+     ends abruptly — the opposite of how a tap should feel. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.3, 0, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-slow: 360ms;
+
+  /* ---------- chrome metrics ---------- */
+
+  --topbar-h: 56px;
+  --bottom-nav: 0px;
+  /* The width every page shares, and the gutter beside it. */
+  --page-w: 1200px;
+  --gutter: var(--s6);
+}
+
+@media (max-width: 860px) {
+  :root {
+    --bottom-nav: calc(58px + env(safe-area-inset-bottom));
+    --gutter: var(--s4);
+  }
+}
+
+/* ---------- reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* The grey flash Android paints over a tapped link is the browser's
+     feedback, not ours — every control here draws its own press state. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding-bottom: var(--bottom-nav);
+  background: var(--page);
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  line-height: var(--lh-base);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* A signed-out page has no app chrome, so it reserves nothing for it. */
+body:not(:has(.bnav)) {
+  padding-bottom: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--blue-600);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+/* Icons size to the text around them unless a container says otherwise.
+   See the note in Icon.tsx — this is the floor that stops an unsized icon
+   rendering at its intrinsic size. */
+.ico {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+}
+
+/* ---------- the page shell every screen uses ---------- */
+
+.page {
+  width: 100%;
+  max-width: var(--page-w);
+  margin: 0 auto;
+  /* Generous above, roomy below so the last card never hugs the fold. */
+  padding: var(--s8) var(--gutter) var(--s16);
+}
+
+/* Two columns with a rail. Collapses to one before the rail gets cramped. */
+.page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  align-items: start;
+  gap: var(--s6);
+}
+
+.page__main {
+  min-width: 0;
+}
+
+.page__rail {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--s5));
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+@media (max-width: 1040px) {
+  .page__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page__rail {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: var(--s5) var(--gutter) var(--s10);
+  }
+}
+
+/**
+ * Every screen arrives the same way: a short fade and a few pixels of rise.
+ *
+ * There was no transition at all, so a tap swapped one page for the next in a
+ * single frame and the eye had nothing to follow. This is deliberately small —
+ * long enough to read as movement, short enough that nobody waits on it.
+ *
+ * `backwards`, not `both`: a transform left on .page after the animation
+ * would make it the containing block for every position: fixed child, and
+ * the bid sheet and filter drawer would be pinned to the page instead of the
+ * screen.
+ */
+.page {
+  animation: page-in var(--dur-slow) var(--ease-out) backwards;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* The screens that bring their own shell instead of .page. Opacity only:
+   these hold the filter drawer and the chat composer, and a fade cannot move
+   a fixed child the way a transform would. */
+.find__main,
+.gset,
+.tset,
+.msgs {
+  animation: fade-in var(--dur) var(--ease-out) backwards;
+}
+
+/* Content replacing a skeleton fades in rather than snapping over it. */
+.fade-in {
+  animation: fade-in var(--dur) var(--ease-out) backwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Lists arrive one item after another, briefly. Capped at eight so a long
+   list does not keep the last card waiting. */
+.stagger > * {
+  animation: rise-in var(--dur-slow) var(--ease-out) backwards;
+}
+
+.stagger > :nth-child(2) { animation-delay: 30ms; }
+.stagger > :nth-child(3) { animation-delay: 60ms; }
+.stagger > :nth-child(4) { animation-delay: 90ms; }
+.stagger > :nth-child(5) { animation-delay: 120ms; }
+.stagger > :nth-child(6) { animation-delay: 150ms; }
+.stagger > :nth-child(7) { animation-delay: 180ms; }
+.stagger > :nth-child(n + 8) { animation-delay: 210ms; }
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---------- skeletons ---------- */
+
+/* The shape of what is coming, in place of a line that says "Loading…" and
+   then gets shoved down the page by the content it was standing in for. */
+.skel {
+  display: block;
+  border-radius: var(--r-sm);
+  background: linear-gradient(100deg, #eef1f6 30%, #f7f9fc 50%, #eef1f6 70%);
+  background-size: 300% 100%;
+  animation: skel-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skel-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+/* ---------- cards ---------- */
+
+/* blue-700 and warn-700, as the channels the shadow is mixed from. */
+:root[data-role='tutor'] {
+  --card-tint: 29 78 216;
+}
+
+:root[data-role='guardian'] {
+  --card-tint: 161 98 7;
+}
+
+.card {
+  padding: var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.card--flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card--sunk {
+  background: var(--surface-sunk);
+}
+
+.card__title {
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+/* ---------- avatar tones ---------- */
+
+/* Six two-stop gradients a person's avatar is drawn from — see avatarTone()
+   in shared/api/adapt. Set as variables so each avatar picks its own angle. */
+.tone-0 { --a1: #1e3a8a; --a2: #3b82f6; }
+.tone-1 { --a1: #9a3412; --a2: #f59e0b; }
+.tone-2 { --a1: #065f46; --a2: #10b981; }
+.tone-3 { --a1: #5b21b6; --a2: #a78bfa; }
+.tone-4 { --a1: #9f1239; --a2: #fb7185; }
+.tone-5 { --a1: #0f766e; --a2: #22d3ee; }
+
+/* ---------- type helpers ---------- */
+
+.t-label {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+.t-meta {
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+}
+
+.t-faint {
+  color: var(--ink-400);
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  height: 40px;
+  padding: 0 var(--s5);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-press),
+    border-color var(--dur-fast) var(--ease-press), color var(--dur-fast) var(--ease-press),
+    box-shadow var(--dur) var(--ease-out), transform var(--dur-fast) var(--ease-press);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* A press you can feel. Without it a button on a phone gave no sign it had
+   been hit until whatever it did had finished. */
+.btn:active:not(:disabled):not([aria-disabled='true']) {
+  transform: scale(0.97);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--ink-900);
+  color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--navy-800);
+}
+
+.btn--accent {
+  background: var(--amber-500);
+  color: var(--navy-900);
+}
+
+.btn--accent {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 6px 16px -8px rgba(217, 119, 6, 0.6);
+}
+
+.btn--accent:hover:not(:disabled) {
+  background: var(--amber-400);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 10px 22px -10px rgba(217, 119, 6, 0.7);
+}
+
+.btn--blue {
+  background: var(--blue-600);
+  color: #fff;
+}
+
+.btn--blue:hover:not(:disabled) {
+  background: var(--blue-700);
+}
+
+.btn--ghost {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink-700);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  color: var(--ink-900);
+}
+
+.btn--danger {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink-500);
+}
+
+.btn--danger:hover:not(:disabled) {
+  border-color: var(--bad-line);
+  background: var(--bad-50);
+  color: var(--bad-500);
+}
+
+.btn--sm {
+  height: 34px;
+  padding: 0 var(--s4);
+  font-size: var(--t-sm);
+}
+
+.btn--lg {
+  height: 46px;
+  padding: 0 var(--s6);
+  font-size: var(--t-md);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* ---------- form controls ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.field__label {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+/* Used sparingly — a hint on every field is noise, not help. */
+.field__hint {
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  outline: none;
+  background: var(--surface);
+  font-family: var(--font-body);
+  /* 16px on a phone, or iOS zooms the page in on focus. */
+  font-size: var(--t-base);
+  color: var(--ink-900);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.textarea {
+  height: auto;
+  min-height: 84px;
+  padding: var(--s3);
+  line-height: var(--lh-base);
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--ink-400);
+}
+
+@media (max-width: 640px) {
+  .input,
+  .textarea,
+  .select {
+    font-size: 16px;
+  }
+}
+
+/* ---------- chips and pills ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  height: 30px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  color: var(--ink-700);
+  white-space: nowrap;
+}
+
+.chip--on {
+  border-color: transparent;
+  background: var(--ink-900);
+  color: #fff;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  height: 22px;
+  padding: 0 var(--s2);
+  border-radius: var(--r-full);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.pill--ok {
+  background: var(--ok-50);
+  color: var(--ok-600);
+}
+
+.pill--warn {
+  background: var(--warn-50);
+  color: var(--warn-700);
+}
+
+.pill--bad {
+  background: var(--bad-50);
+  color: var(--bad-600);
+}
+
+.pill--neutral {
+  background: var(--surface-sunk);
+  color: var(--ink-500);
+}
+
+/* ---------- misc ---------- */
+
+.route-fallback {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.route-fallback--inner {
+  min-height: 60vh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.row--wrap {
+  flex-wrap: wrap;
+}
+
+.spacer {
+  margin-left: auto;
+}
+
+/* ---------- landing-page helpers, kept for the marketing pages ---------- */
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--s6);
+}
+
+.section {
+  padding: 88px 0;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto var(--s12);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+  margin-bottom: var(--s3);
+}
+
+.section-title {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.section-sub {
+  margin-top: var(--s4);
+  font-size: var(--t-md);
+  color: var(--ink-500);
+}
+
+.btn--amber {
+  background: var(--amber-500);
+  color: var(--navy-900);
+}
+
+.btn--amber:hover {
+  background: var(--amber-400);
+}
+
+/* ---------- touch ---------- */
+
+/**
+ * A phone is not a small desktop.
+ *
+ * The scales above were set with a mouse in mind: 34px small buttons, 30px
+ * chips, 22px close crosses. Fine under a cursor, and a miss under a thumb —
+ * the bookmark on a board card sat 4px from "Place bid". On a touch screen
+ * every control gets at least 40px in each direction (44px for the main
+ * buttons), which is the floor both iOS and Android guidelines work from.
+ * Visual size stays the same where it can; the tap area grows.
+ */
+@media (pointer: coarse), (max-width: 640px) {
+  .btn {
+    height: 44px;
+  }
+
+  .btn--sm {
+    height: 40px;
+  }
+
+  .btn--lg {
+    height: 48px;
+  }
+
+  .chip {
+    height: 36px;
+  }
+
+  /* Any input under 16px makes iOS zoom the page on focus and leave it
+     zoomed. The named classes already do this; this catches the rest. */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+/**
+ * Text links and small marks, given a thumb-sized target without changing
+ * how they look: the padding grows the tap area and the negative margin
+ * takes the same space back out of the layout.
+ */
+@media (pointer: coarse), (max-width: 640px) {
+  :root .phead__back,
+  :root .gbids__back,
+  :root .gset__back,
+  :root .bcard__view,
+  :root .hired__tel,
+  :root .tbar__brand {
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+
+  :root .tbar__brand {
+    padding-inline: 8px;
+    margin-inline: -8px;
+  }
+
+  /* The choice chips on the forms: a row of these is most of what filling
+     one in on a phone consists of. */
+  :root .tset__chip,
+  :root .gpost__chip,
+  :root .gset__chip {
+    height: 40px;
+  }
+
+  :root .prof__edit {
+    height: 40px;
+  }
+
+  :root .prof__switch {
+    padding: 8px;
+    margin: -8px;
+  }
+}
+
+/* No 300ms wait for a possible double-tap zoom on anything you can press,
+   and no accidental zoom from tapping a button twice quickly. */
+a,
+button,
+label,
+summary,
+input,
+select,
+textarea,
+[role='tab'] {
+  touch-action: manipulation;
+}
+
+/**
+ * Hover only where there is a pointer that hovers.
+ *
+ * On a touch screen :hover sticks to whatever was tapped last, so a card
+ * lifted 2px when touched and stayed lifted after the finger left — the
+ * screen looked as if something was still selected. The lift is cancelled
+ * where hover is not real; the press states still play.
+ */
+@media (hover: none) {
+  /* :root lifts these above each card's own :hover, which loads later. */
+  :root .tcard:hover,
+  :root .bcard:hover,
+  :root .gcard:hover,
+  :root .tbid:hover,
+  :root .feature:hover {
+    transform: none;
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/**
+ * The keyboard is up: the bottom nav steps aside.
+ *
+ * With the page resizing to the keyboard (interactive-widget in index.html),
+ * a fixed bottom nav rides up on top of it and takes another 58px of the
+ * half-screen that is left. Nobody switches tabs mid-sentence. Only text
+ * fields count — the chip pickers are hidden radios and checkboxes, and
+ * focusing one of those does not open a keyboard.
+ */
+@media (pointer: coarse) and (max-width: 860px) {
+  :root:has(:is(input:not([type='checkbox']):not([type='radio']):not([type='range']), textarea):focus) {
+    --bottom-nav: 0px;
+  }
+
+  :root:has(:is(input:not([type='checkbox']):not([type='radio']):not([type='range']), textarea):focus) .bnav {
+    display: none;
+  }
+}
+
+/**
+ * A form's buttons, kept within reach.
+ *
+ * The post form, the teaching profile and settings each end in their
+ * buttons, which on a phone sat several screens below the field being
+ * filled — "Next" meant a scroll to the bottom every step. Under 640px the
+ * footer sticks to the bottom of the screen (above the nav) for as long as
+ * its card is on screen, and bleeds to the card's edges. The reassurance
+ * line beside the buttons is dropped there; each form says the same thing
+ * under its phone field.
+ */
+@media (max-width: 640px) {
+  .sticky-foot {
+    position: sticky;
+    bottom: var(--bottom-nav);
+    z-index: 5;
+    margin: 0 calc(var(--s4) * -1) calc(var(--s5) * -1);
+    padding: var(--s3) var(--s4);
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+  }
+
+  .sticky-foot .sticky-foot__note {
+    display: none;
+  }
+}
+
+/* Scrolling to the end of a sheet or drawer stops there, rather than
+   carrying on into the page behind it. */
+.bmodal__body,
+.find__side .fpanel,
+.tbar__menu,
+.msgs__threads,
+.conv__scroll {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 56px 0;
+  }
+
+  .section-head {
+    margin-bottom: var(--s8);
+  }
+}

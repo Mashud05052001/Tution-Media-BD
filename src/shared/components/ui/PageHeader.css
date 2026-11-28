@@ -1,0 +1,74 @@
+.phead {
+  margin-bottom: var(--s6);
+}
+
+.phead__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  margin-bottom: var(--s3);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-500);
+  text-decoration: none;
+}
+
+.phead__back:hover {
+  color: var(--ink-900);
+}
+
+.phead__back svg {
+  width: 15px;
+  height: 15px;
+}
+
+.phead__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+
+.phead__text {
+  min-width: 0;
+}
+
+.phead__title {
+  font-size: var(--t-2xl);
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.phead__sub {
+  margin-top: var(--s1);
+  /* One line of context. Anything longer belongs in the screen itself. */
+  max-width: 62ch;
+  font-size: var(--t-base);
+  color: var(--ink-500);
+}
+
+.phead__action {
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .phead {
+    margin-bottom: var(--s5);
+  }
+
+  .phead__row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--s3);
+  }
+
+  .phead__title {
+    font-size: var(--t-xl);
+  }
+
+  /* A page's one action is worth a full-width target on a phone. */
+  .phead__action,
+  .phead__action > * {
+    width: 100%;
+  }
+}

@@ -1,0 +1,81 @@
+.skelc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.skelc__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.skelc__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.skelc__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  flex-shrink: 0;
+}
+
+.skelc__lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.skelc__title {
+  width: 46%;
+  height: 16px;
+}
+
+.skelc__meta {
+  width: 32%;
+  height: 11px;
+}
+
+.skelc__price {
+  width: 72px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.skelc__chips {
+  display: flex;
+  gap: var(--s2);
+}
+
+.skelc__chip {
+  width: 76px;
+  height: 26px;
+  border-radius: var(--r-full);
+}
+
+.skelc__chip--short {
+  width: 52px;
+}
+
+.skelc__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.skelc__btn {
+  width: 110px;
+  height: 34px;
+  border-radius: var(--r-md);
+}

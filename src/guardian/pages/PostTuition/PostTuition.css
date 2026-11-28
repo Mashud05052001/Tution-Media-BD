@@ -1,0 +1,387 @@
+/* The form is a single column: every field belongs to one decision, and
+   two columns of unrelated inputs read as a spreadsheet. Beside it, on a
+   wide screen, the post as tutors will see it — the answers together, which
+   four separate steps never showed. */
+.gpost {
+  max-width: 1100px;
+}
+
+.gpost__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: var(--s8);
+}
+
+.gpost__main {
+  min-width: 0;
+}
+
+.gpost__aside {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--s6));
+}
+
+/* The phone's copy of the preview, on the last step. */
+.gpost__review {
+  display: none;
+}
+
+@media (max-width: 1040px) {
+  .gpost {
+    max-width: 760px;
+  }
+
+  .gpost__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gpost__aside {
+    display: none;
+  }
+
+  .gpost__review {
+    display: block;
+    padding-top: var(--s5);
+    border-top: 1px solid var(--line);
+  }
+}
+
+.gpost__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  padding: var(--s6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Each step slides in from the side it came from: forward from the right,
+   back from the left. A hidden step becoming visible restarts the animation,
+   so nothing has to remount for it to play. */
+.gpost__group:not([hidden]) {
+  animation: gpost-step var(--dur-slow) var(--ease-out) backwards;
+}
+
+.gpost__card.is-back .gpost__group:not([hidden]) {
+  animation-name: gpost-step-back;
+}
+
+@keyframes gpost-step {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes gpost-step-back {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+.gpost__group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gpost__legend {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  width: 100%;
+  padding: 0 0 var(--s4);
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.gpost__legendOf {
+  font-family: var(--font-body);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  color: var(--ink-400);
+  white-space: nowrap;
+}
+
+.gpost__students {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.gpost__addStudent {
+  width: 100%;
+  height: 40px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+.gpost__addStudent:hover {
+  border-color: var(--ink-400);
+  color: var(--ink-900);
+}
+
+/* ---------- fields ---------- */
+
+.gpost__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+/* Direct children only. Without the child combinator this reached inside any
+   grid row that happens to hold two .gpost__field children — StudentBlock's
+   does — and pushed the second column down by 20px, so "Student is" sat below
+   "Class / level" instead of beside it. */
+.gpost__group > .gpost__field + .gpost__field,
+.gpost__group > .gpost__row + .gpost__field,
+.gpost__group > .gpost__field + .gpost__row {
+  margin-top: var(--s5);
+}
+
+.gpost__label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.gpost__hint {
+  font-size: var(--t-sm);
+  font-weight: 400;
+  color: var(--ink-400);
+}
+
+.gpost__row {
+  display: grid;
+  /* Wide enough that a three-chip group stays on one line rather than
+     wrapping its last option onto a row of its own. */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--s5);
+}
+
+.gpost__combo,
+.gpost__select,
+.gpost__textarea {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  outline: none;
+  background: var(--surface);
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  color: var(--ink-900);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gpost__combo,
+.gpost__select {
+  height: 44px;
+}
+
+/* A native select, so a phone opens its own wheel; drawn to match the
+   text boxes beside it. */
+.gpost__select {
+  padding-right: 36px;
+  appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 12px center / 16px,
+    var(--surface);
+  cursor: pointer;
+}
+
+.gpost__select:invalid,
+.gpost__select:has(option[value='']:checked) {
+  color: var(--ink-400);
+}
+
+.gpost__counter {
+  align-self: flex-end;
+  margin-top: calc(var(--s1) * -1);
+  font-size: var(--t-micro);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-400);
+}
+
+.gpost__textarea {
+  height: auto;
+  min-height: 84px;
+  padding: var(--s3);
+  line-height: var(--lh-base);
+  resize: vertical;
+}
+
+.gpost__combo:focus,
+.gpost__select:focus,
+.gpost__textarea:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.gpost__combo::placeholder,
+.gpost__textarea::placeholder {
+  color: var(--ink-400);
+}
+
+/* ---------- chips ---------- */
+
+.gpost__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.gpost__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: var(--t-base);
+  font-weight: 500;
+  color: var(--ink-700);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color var(--dur-fast) var(--ease-press),
+    background-color var(--dur-fast) var(--ease-press), color var(--dur-fast) var(--ease-press),
+    transform var(--dur-fast) var(--ease-press);
+}
+
+.gpost__chip:hover {
+  border-color: var(--line-strong);
+}
+
+.gpost__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gpost__chip:active {
+  transform: scale(0.97);
+}
+
+.gpost__chip:has(.gpost__input:checked) {
+  border-color: transparent;
+  background: var(--ink-900);
+  color: #fff;
+}
+
+.gpost__chip:has(.gpost__input:focus-visible) {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+/* ---------- foot ---------- */
+
+.gpost__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+}
+
+.gpost__privacy {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-right: auto;
+  font-size: var(--t-sm);
+  color: var(--ink-400);
+}
+
+.gpost__privacy svg {
+  width: 14px;
+  height: 14px;
+}
+
+/**
+ * The two buttons.
+ *
+ * This wrapper existed in the markup with no rule behind it, so the buttons
+ * were inline-level boxes in a block container: they aligned on a text
+ * baseline rather than to each other, which left them sitting at slightly
+ * different heights with stray descender space underneath. Making it a flex
+ * row aligns the boxes themselves.
+ */
+.gpost__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.gpost__error {
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--bad-line);
+  border-radius: var(--r-md);
+  background: var(--bad-50);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--bad-500);
+}
+
+@media (max-width: 640px) {
+  /* 16px, or iOS zooms the page in on focus. */
+  .gpost__combo,
+  .gpost__select,
+  .gpost__textarea {
+    font-size: 16px;
+  }
+
+  .gpost__card {
+    gap: var(--s6);
+    padding: var(--s5) var(--s4);
+  }
+
+  .gpost__foot {
+    flex-wrap: wrap;
+  }
+
+  .gpost__privacy {
+    order: 3;
+    width: 100%;
+    margin-right: 0;
+  }
+
+  /* The buttons are children of .gpost__actions, not of the foot, so
+     stretching them means stretching that first — the old rule named a
+     descendant that was never a flex child and did nothing. */
+  .gpost__actions {
+    flex: 1;
+  }
+
+  .gpost__actions .btn {
+    flex: 1;
+  }
+
+  /* "Next: Budget" does not fit beside Back on a narrow phone. */
+  .gpost__nextTo {
+    display: none;
+  }
+}
+
+/* A hidden step must take up no room; `hidden` alone loses to display:flex. */
+.gpost__group[hidden] {
+  display: none;
+}
+
