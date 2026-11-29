@@ -19,7 +19,7 @@
 }
 
 .dpicker__day:hover {
-  border-color: #cbd5e1;
+  border-color: var(--line-strong);
   color: var(--ink-900);
 }
 
@@ -32,7 +32,7 @@
 }
 
 .dpicker__day:has(.dpicker__input:checked) {
-  background: var(--ink-900);
+  background: var(--solid);
   border-color: var(--ink-900);
   color: #fff;
 }

@@ -196,12 +196,12 @@
 
 .eng__action--primary {
   border-color: transparent;
-  background: var(--ink-900);
+  background: var(--solid);
   color: #fff;
 }
 
 .eng__action--primary:hover {
-  background: var(--navy-800);
+  background: var(--solid-hover);
   color: #fff;
 }
 

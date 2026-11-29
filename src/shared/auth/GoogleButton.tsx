@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useTheme } from '@/shared/theme/theme'
 import './GoogleButton.css'
 
 const SCRIPT_SRC = 'https://accounts.google.com/gsi/client'
@@ -71,6 +72,9 @@ export default function GoogleButton({ onCredential, text = 'continue_with', dis
   // rather than re-initialising the library on every render.
   const handler = useRef(onCredential)
   handler.current = onCredential
+  // Google draws the button in its own iframe, so dark mode has to ask for
+  // its dark variant — and redraw when the theme changes.
+  const { theme } = useTheme()
 
   const draw = useCallback(() => {
     const parent = host.current
@@ -85,14 +89,14 @@ export default function GoogleButton({ onCredential, text = 'continue_with', dis
     parent.replaceChildren()
     window.google.accounts.id.renderButton(parent, {
       type: 'standard',
-      theme: 'outline',
+      theme: theme === 'dark' ? 'filled_black' : 'outline',
       size: 'large',
       text,
       shape: 'rectangular',
       logo_alignment: 'center',
       width,
     })
-  }, [text])
+  }, [text, theme])
 
   useEffect(() => {
     if (!CLIENT_ID || !host.current) return

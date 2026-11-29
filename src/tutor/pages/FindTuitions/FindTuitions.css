@@ -422,7 +422,7 @@
     min-width: 19px;
     padding: 0 var(--s1);
     border-radius: var(--r-full);
-    background: var(--ink-900);
+    background: var(--solid);
     color: #fff;
     font-size: var(--t-micro);
     font-weight: 700;
@@ -509,7 +509,7 @@
     height: 46px;
     margin-bottom: env(safe-area-inset-bottom);
     border-radius: var(--r-md);
-    background: var(--ink-900);
+    background: var(--solid);
     color: #fff;
     font-size: var(--t-md);
     font-weight: 600;

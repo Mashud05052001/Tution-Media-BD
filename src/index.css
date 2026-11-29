@@ -60,6 +60,17 @@
   --surface-sunk: #f7f9fc;
   --page: #f6f8fb;
 
+  /* A filled, high-contrast control carrying white text: the primary button,
+     a selected chip, a toggle that is on, the toast. In light mode that is
+     the heading ink; dark mode gives it the brand blue instead, because
+     flipping the ink to near-white would leave the white label unreadable. */
+  --solid: var(--ink-900);
+  --solid-hover: var(--navy-800);
+  /* A translucent bar that content scrolls under (top bar, bottom nav). */
+  --glass: rgba(255, 255, 255, 0.9);
+
+  color-scheme: light;
+
   /* ---------- space: 4px base, and nothing between the steps ---------- */
 
   --s1: 4px;
@@ -358,6 +369,63 @@ a {
   --card-tint: 161 98 7;
 }
 
+/* ---------- dark theme ----------
+ *
+ * Set on <html> by the inline script in index.html (before first paint) and
+ * by shared/theme. Only the tokens change: every screen already draws from
+ * them, so redefining the palette here is the whole of dark mode. Navy and
+ * the amber CTA keep their values — they are brand chrome, not surfaces.
+ * Declared after the role tints so this one wins on equal specificity. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ink-900: #e6ebf3;
+  --ink-700: #c1cad7;
+  --ink-500: #8d99ad;
+  --ink-400: #66728a;
+
+  --line: #243049;
+  --line-strong: #34425d;
+  --surface: #131b2d;
+  --surface-sunk: #0f1626;
+  --page: #0b1120;
+  --glass: rgba(19, 27, 45, 0.88);
+
+  --blue-700: #6b9bf8;
+  --blue-600: #3d7cf4;
+  --blue-500: #5b93f7;
+  --blue-100: #1f3462;
+  --blue-50: #142443;
+
+  --amber-600: #f59e0b;
+  --amber-50: #2a2110;
+
+  --ok-600: #34d399;
+  --ok-50: #0f2a22;
+  --ok-line: #1d5a45;
+
+  --warn-700: #fbbf24;
+  --warn-50: #2a2110;
+  --warn-line: #5c4a14;
+
+  --bad-600: #f43f5e;
+  --bad-50: #2d1219;
+  --bad-line: #6b2333;
+
+  --violet-500: #a78bfa;
+  --violet-50: #221a3d;
+
+  --solid: #2f6fe8;
+  --solid-hover: #3d7cf4;
+
+  /* Coloured shadows vanish on a dark page; plain black reads as depth. */
+  --card-tint: 0 0 0;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px -8px rgb(0 0 0 / 0.5);
+  --shadow-card-hover: 0 2px 4px rgb(0 0 0 / 0.35), 0 14px 30px -12px rgb(0 0 0 / 0.6);
+  --shadow-pop: 0 4px 6px rgba(0, 0, 0, 0.25), 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
 .card {
   padding: var(--s5);
   border: 1px solid var(--line);
@@ -454,12 +522,12 @@ a {
 }
 
 .btn--primary {
-  background: var(--ink-900);
+  background: var(--solid);
   color: #fff;
 }
 
 .btn--primary:hover:not(:disabled) {
-  background: var(--navy-800);
+  background: var(--solid-hover);
 }
 
 .btn--accent {
@@ -608,7 +676,7 @@ a {
 
 .chip--on {
   border-color: transparent;
-  background: var(--ink-900);
+  background: var(--solid);
   color: #fff;
 }
 
@@ -886,7 +954,7 @@ textarea,
     padding: var(--s3) var(--s4);
     border-top: 1px solid var(--line);
     border-radius: 0 0 var(--r-lg) var(--r-lg);
-    background: rgba(255, 255, 255, 0.94);
+    background: var(--glass);
     backdrop-filter: blur(10px);
   }
 

@@ -26,6 +26,14 @@
   border-color: #d8e3fd;
 }
 
+:root[data-theme='dark'] .track--amber {
+  border-color: var(--warn-line);
+}
+
+:root[data-theme='dark'] .track--blue {
+  border-color: var(--blue-100);
+}
+
 .track__badge {
   display: inline-flex;
   align-items: center;
@@ -42,9 +50,13 @@
   color: #8a5a00;
 }
 
+:root[data-theme='dark'] .track--amber .track__badge {
+  color: #fcd34d;
+}
+
 .track--blue .track__badge {
   background: var(--blue-100);
-  color: #1d4ed8;
+  color: var(--blue-700);
 }
 
 .track__steps {

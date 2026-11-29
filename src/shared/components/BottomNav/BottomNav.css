@@ -16,7 +16,7 @@
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
     border-top: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.94);
+    background: var(--glass);
     backdrop-filter: blur(12px);
     /* Clears the home indicator on a notched phone and in a Capacitor shell. */
     padding-bottom: env(safe-area-inset-bottom);
@@ -74,6 +74,10 @@
 
   :root[data-role='guardian'] .bnav {
     --nav-pill: #fdf0d2;
+  }
+
+  :root[data-theme='dark'][data-role='guardian'] .bnav {
+    --nav-pill: #3a2c0c;
   }
 
   .bnav__icon {

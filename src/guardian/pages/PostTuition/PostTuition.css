@@ -282,7 +282,7 @@
 
 .gpost__chip:has(.gpost__input:checked) {
   border-color: transparent;
-  background: var(--ink-900);
+  background: var(--solid);
   color: #fff;
 }
 

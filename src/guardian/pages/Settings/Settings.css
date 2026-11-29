@@ -76,7 +76,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--ink-900);
+  background: var(--solid);
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -169,7 +169,7 @@
 }
 
 .gset__chip:hover {
-  border-color: #cbd5e1;
+  border-color: var(--line-strong);
   color: var(--ink-900);
 }
 
@@ -182,7 +182,7 @@
 }
 
 .gset__chip:has(.gset__hidden:checked) {
-  background: var(--ink-900);
+  background: var(--solid);
   border-color: var(--ink-900);
   color: #fff;
 }
@@ -319,12 +319,12 @@
 
 .gset__submit {
   border: 0;
-  background: var(--ink-900);
+  background: var(--solid);
   color: #fff;
 }
 
 .gset__submit:hover {
-  background: #1e293b;
+  background: var(--solid-hover);
 }
 
 @media (max-width: 680px) {

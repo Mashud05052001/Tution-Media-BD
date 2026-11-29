@@ -7,13 +7,18 @@ import type { ApiNotification } from '@/shared/api/types'
 import {
   Bell,
   ChevronDown,
+  Download,
   GraduationCap,
+  Moon,
   Star,
   LogOut,
   MessageCircle,
   Sliders,
+  Sun,
   User,
 } from '@/shared/components/Icon/Icon'
+import { useTheme } from '@/shared/theme/theme'
+import { useInstallPrompt } from '@/shared/pwa/pwa'
 import type { Role } from '@/shared/types'
 import './TopBar.css'
 
@@ -39,6 +44,8 @@ export default function TopBar({ role, roleLabel, links, profilePath }: Props) {
   const navigate = useNavigate()
   const { notifications, loading, unread, unreadMessages, markRead, markAllRead } =
     useNotifications()
+  const { theme, toggle: toggleTheme } = useTheme()
+  const { canInstall, install } = useInstallPrompt()
 
   const fullName = user?.full_name ?? ''
   const name = fullName.split(' ')[0] || 'Account'
@@ -208,6 +215,23 @@ export default function TopBar({ role, roleLabel, links, profilePath }: Props) {
                   <Sliders className="tbar__menuIcon" />
                   Settings
                 </Link>
+              )}
+
+              <span className="tbar__menuRule" aria-hidden="true" />
+
+              <button type="button" className="tbar__menuItem" onClick={toggleTheme}>
+                {theme === 'dark' ? (
+                  <Sun className="tbar__menuIcon" />
+                ) : (
+                  <Moon className="tbar__menuIcon" />
+                )}
+                {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+              </button>
+              {canInstall && (
+                <button type="button" className="tbar__menuItem" onClick={() => void install()}>
+                  <Download className="tbar__menuIcon" />
+                  Install app
+                </button>
               )}
 
               <span className="tbar__menuRule" aria-hidden="true" />

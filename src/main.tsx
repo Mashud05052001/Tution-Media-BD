@@ -7,6 +7,10 @@ import { AuthProvider } from '@/shared/auth/AuthProvider'
 import { ToastProvider } from '@/shared/chrome/Toast'
 import { getToken, warmApi } from '@/shared/api/client'
 import { preloadPath } from '@/routes'
+import '@/shared/theme/theme'
+import { registerServiceWorker } from '@/shared/pwa/pwa'
+
+registerServiceWorker()
 
 // Before React renders anything: fetch this URL's code in parallel rather
 // than layout-then-page, and — for someone not signed in, who has made no

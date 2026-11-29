@@ -71,7 +71,7 @@
 }
 
 .stepper__item.is-current .stepper__num {
-  background: var(--ink-900);
+  background: var(--solid);
   color: #fff;
 }
 

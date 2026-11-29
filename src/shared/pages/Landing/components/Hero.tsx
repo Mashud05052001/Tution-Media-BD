@@ -126,7 +126,7 @@ export default function Hero() {
       <svg className="hero__wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
         <path
           d="M0,74 C 300,116 660,112 980,62 C 1180,31 1330,14 1440,6 L1440,110 L0,110 Z"
-          fill="#f8fafc"
+          style={{ fill: 'var(--page)' }}
         />
       </svg>
     </section>

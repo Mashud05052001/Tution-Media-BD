@@ -178,6 +178,11 @@
   color: #128c4b;
 }
 
+:root[data-theme='dark'] .contact__icon--wa {
+  background: #0f2a1c;
+  color: #4ade80;
+}
+
 .contact__label {
   font-family: var(--font-display);
   font-size: var(--t-lg);

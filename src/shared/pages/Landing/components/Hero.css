@@ -165,7 +165,7 @@
   top: 0;
   right: 0;
   width: 340px;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink-900);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-float);
@@ -279,7 +279,7 @@
   font-weight: 600;
   border: 1px solid var(--line);
   color: var(--ink-700);
-  background: #fff;
+  background: var(--surface);
 }
 
 .bid-card__btn--primary {
@@ -293,7 +293,7 @@
   top: 158px;
   left: 0;
   width: 232px;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink-900);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-float);

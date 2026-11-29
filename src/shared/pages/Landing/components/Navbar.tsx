@@ -1,7 +1,12 @@
 import { Link } from 'react-router-dom'
+import { Download } from '@/shared/components/Icon/Icon'
+import { useInstallPrompt } from '@/shared/pwa/pwa'
+import ThemeToggle from '@/shared/theme/ThemeToggle'
 import './Navbar.css'
 
 export default function Navbar() {
+  const { canInstall, install } = useInstallPrompt()
+
   return (
     <header className="nav">
       <div className="container nav__inner">
@@ -11,6 +16,18 @@ export default function Navbar() {
         </Link>
 
         <nav className="nav__actions">
+          {canInstall && (
+            <button
+              type="button"
+              className="nav__icon"
+              onClick={() => void install()}
+              aria-label="Install the TuitionBD app"
+              title="Install app"
+            >
+              <Download />
+            </button>
+          )}
+          <ThemeToggle className="nav__icon" />
           <Link className="nav__link" to="/login">
             Log In
           </Link>

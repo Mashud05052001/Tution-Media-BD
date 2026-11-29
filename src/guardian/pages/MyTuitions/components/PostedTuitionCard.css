@@ -268,7 +268,7 @@
 /* Bids waiting is the one card that asks for something, so its button is
    the only one that looks like it is asking. */
 .gcard--review .gcard__cta {
-  background: var(--ink-900);
+  background: var(--solid);
   color: #fff;
 }
 
@@ -287,7 +287,7 @@
 }
 
 .gcard--review:hover .gcard__cta {
-  background: var(--navy-800);
+  background: var(--solid-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

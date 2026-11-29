@@ -19,7 +19,7 @@
   gap: var(--s2);
   padding: var(--s3) var(--s4);
   border-radius: var(--r-full);
-  background: var(--ink-900);
+  background: var(--solid);
   color: #fff;
   font-size: var(--t-base);
   font-weight: 600;

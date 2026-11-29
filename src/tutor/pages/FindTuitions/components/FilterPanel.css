@@ -93,7 +93,7 @@
   height: 18px;
   padding: 0 5px;
   border-radius: var(--r-full);
-  background: var(--ink-900);
+  background: var(--solid);
   color: #fff;
   font-size: var(--t-micro);
   font-weight: 700;
@@ -167,7 +167,7 @@
 }
 
 .fswitch__input:checked ~ .fswitch__track {
-  background: var(--ink-900);
+  background: var(--solid);
 }
 
 .fswitch__input:checked ~ .fswitch__track .fswitch__knob {
@@ -286,7 +286,7 @@
 
 .fopt__input:checked ~ .fopt__mark {
   border-color: var(--ink-900);
-  background: var(--ink-900);
+  background: var(--solid);
 }
 
 .fopt__input:checked ~ .fopt__mark::after {
@@ -337,7 +337,7 @@
 
 .fchip:has(.fopt__input:checked) {
   border-color: transparent;
-  background: var(--ink-900);
+  background: var(--solid);
   color: #fff;
 }
 

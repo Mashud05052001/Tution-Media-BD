@@ -55,12 +55,12 @@
 }
 
 .nf__primary {
-  background: var(--ink-900);
+  background: var(--solid);
   color: #fff;
 }
 
 .nf__primary:hover {
-  background: #1e293b;
+  background: var(--solid-hover);
 }
 
 .nf__secondary {
