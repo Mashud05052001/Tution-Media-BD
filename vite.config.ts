@@ -29,6 +29,11 @@ function preconnectApi(apiUrl: string | undefined): Plugin {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
   plugins: [react(), preconnectApi(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_URL)],
+  // Google sign-in only works on origins listed for the OAuth client, so the
+  // dev server must not wander to 5174 when 5173 is busy — it would load,
+  // and the Google button would silently refuse to work.
+  server: { port: 5173, strictPort: true },
+  preview: { port: 4173, strictPort: true },
   resolve: {
     alias: {
       // "@/shared/types" instead of "../../../../shared/types"

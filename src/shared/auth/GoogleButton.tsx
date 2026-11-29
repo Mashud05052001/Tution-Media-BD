@@ -152,5 +152,19 @@ export default function GoogleButton({ onCredential, text = 'continue_with', dis
     return <p className="gbtn__failed">Google sign-in could not load. Check your connection.</p>
   }
 
-  return <div className={`gbtn${disabled ? ' is-disabled' : ''}`} ref={host} />
+  return (
+    <>
+      <div className={`gbtn${disabled ? ' is-disabled' : ''}`} ref={host} />
+      {/* Development only — never shipped. The commonest local failure is an
+          origin missing from the OAuth client, which Google reports only in
+          the console while the button sits there blank or erroring. */}
+      {import.meta.env.DEV && (
+        <p className="gbtn__failed">
+          Dev: if the Google button is blank or says "not allowed", add{' '}
+          <code>{window.location.origin}</code> to Authorized JavaScript origins for this client ID
+          in Google Cloud Console.
+        </p>
+      )}
+    </>
+  )
 }
